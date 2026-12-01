@@ -235,8 +235,8 @@ header.sticky{padding-top:env(safe-area-inset-top,0px)}
 body.support-mode>nav.fixed{display:block!important;background:#0b1220;border-color:#1f2937}
 body.support-mode>nav .nav-btn{display:none!important}
 body.support-mode>nav .nav-btn.sup-nav,body.support-mode>nav #nav-btn-inbox{display:flex!important}
-body.support-mode>nav .nav-btn.active{background:#451a03;color:#fbbf24!important}
-body.support-mode>nav .nav-btn.active::before{background:#fbbf24}
+body.support-mode>nav .nav-btn.active{background:#374151;color:#ffffff!important}
+body.support-mode>nav .nav-btn.active::before{background:#ffffff}
 body.support-mode>nav .nav-btn:hover{background:#1f2937}
 body.support-mode .sup-tabs{display:none!important}
 @media (min-width:768px){
@@ -250,10 +250,19 @@ body.support-mode .sup-tabs{display:none!important}
 @media (min-width:1024px){
   body.chat-split #tab-dm .sup-tools{display:none!important}
   body.support-mode.chat-split #tab-inbox{background:#0b1220;border-color:#1f2937}
-  body.support-mode #inbox-list>.chat-active{background:#451a03!important}
-  body.support-mode.chat-split.chat-empty #chat-placeholder{color:#fbbf24}
+  body.support-mode #inbox-list>.chat-active{background:#374151!important}
+  body.support-mode.chat-split.chat-empty #chat-placeholder{color:#ffffff}
 }
 /* ===== /AUTO-RESPONSIVE ===== */
+</style>
+<style id="kg-support-palette">
+/* қолдау сайты: тек ақ және қою (темный) түстер */
+[class*="bg-orange-"]:not(.kg-keep),[class*="bg-amber-"]:not(.kg-keep),[class*="bg-yellow-"]:not(.kg-keep),[class*="bg-red-"]:not(.kg-keep),[class*="bg-blue-"]:not(.kg-keep),[class*="bg-green-"]:not(.kg-keep),[class*="bg-purple-"]:not(.kg-keep),[class*="bg-indigo-"]:not(.kg-keep),[class*="bg-pink-"]:not(.kg-keep),[class*="bg-teal-"]:not(.kg-keep),[class*="bg-sky-"]:not(.kg-keep),[class*="bg-emerald-"]:not(.kg-keep),[class*="bg-rose-"]:not(.kg-keep),[class*="bg-violet-"]:not(.kg-keep),[class*="bg-lime-"]:not(.kg-keep),[class*="bg-cyan-"]:not(.kg-keep),[class*="bg-fuchsia-"]:not(.kg-keep){background-color:#1f2937!important;background-image:none!important;color:#ffffff!important;border-color:#374151!important}
+[class*="text-orange-"]:not(.kg-keep),[class*="text-amber-"]:not(.kg-keep),[class*="text-yellow-"]:not(.kg-keep),[class*="text-red-"]:not(.kg-keep),[class*="text-blue-"]:not(.kg-keep),[class*="text-green-"]:not(.kg-keep),[class*="text-purple-"]:not(.kg-keep),[class*="text-indigo-"]:not(.kg-keep),[class*="text-pink-"]:not(.kg-keep),[class*="text-teal-"]:not(.kg-keep),[class*="text-sky-"]:not(.kg-keep),[class*="text-emerald-"]:not(.kg-keep),[class*="text-rose-"]:not(.kg-keep),[class*="text-violet-"]:not(.kg-keep),[class*="text-lime-"]:not(.kg-keep),[class*="text-cyan-"]:not(.kg-keep),[class*="text-fuchsia-"]:not(.kg-keep){color:#ffffff!important}
+[class*="border-orange-"]:not(.kg-keep),[class*="border-amber-"]:not(.kg-keep),[class*="border-yellow-"]:not(.kg-keep),[class*="border-red-"]:not(.kg-keep),[class*="border-blue-"]:not(.kg-keep),[class*="border-green-"]:not(.kg-keep),[class*="border-purple-"]:not(.kg-keep),[class*="border-indigo-"]:not(.kg-keep),[class*="border-pink-"]:not(.kg-keep),[class*="border-teal-"]:not(.kg-keep),[class*="border-sky-"]:not(.kg-keep),[class*="border-emerald-"]:not(.kg-keep),[class*="border-rose-"]:not(.kg-keep),[class*="border-violet-"]:not(.kg-keep),[class*="border-lime-"]:not(.kg-keep),[class*="border-cyan-"]:not(.kg-keep),[class*="border-fuchsia-"]:not(.kg-keep){border-color:#374151!important}
+[class*="from-orange-"],[class*="to-orange-"],[class*="from-amber-"],[class*="to-amber-"],[class*="from-yellow-"],[class*="to-yellow-"],[class*="from-red-"],[class*="to-red-"],[class*="from-blue-"],[class*="to-blue-"],[class*="from-green-"],[class*="to-green-"],[class*="from-purple-"],[class*="to-purple-"],[class*="from-indigo-"],[class*="to-indigo-"],[class*="from-pink-"],[class*="to-pink-"],[class*="from-teal-"],[class*="to-teal-"],[class*="from-sky-"],[class*="to-sky-"],[class*="from-emerald-"],[class*="to-emerald-"],[class*="from-rose-"],[class*="to-rose-"],[class*="from-violet-"],[class*="to-violet-"],[class*="from-lime-"],[class*="to-lime-"],[class*="from-cyan-"],[class*="to-cyan-"],[class*="from-fuchsia-"],[class*="to-fuchsia-"]{background-image:none!important;background-color:#1f2937!important}
+.kg-keep{color:#f97316!important}
+.kg-keep.bg-amber-100{background:#ffedd5!important}
 </style>
 </head>
 <script>window.__t0=Date.now();</script><body id="body-root" class="bg-gray-100 text-gray-800 font-sans pb-28 min-h-screen transition-colors duration-200">
@@ -268,7 +277,7 @@ body.support-mode .sup-tabs{display:none!important}
             </div></div>
 
             <div class="text-center">
-                <span class="text-3xl font-black tracking-wider text-orange-500">Kazakh<span class="text-xs ml-1 bg-amber-100 text-orange-600 px-2 py-0.5 rounded-full font-bold">GLOBAL</span></span>
+                <span class="kg-keep text-3xl font-black tracking-wider text-orange-500">Kazakh<span class="kg-keep text-xs ml-1 bg-amber-100 text-orange-600 px-2 py-0.5 rounded-full font-bold">GLOBAL</span></span>
                 <p id="lbl-auth-subtitle" class="text-gray-500 text-xs mt-1">Қазақстанның қолөнер және тағамдар платформасы</p>
             </div>
 
@@ -3033,10 +3042,10 @@ const _rpf=renderProfile;renderProfile=function(){_rpf();dmBadge();};
   '#support-brand{display:none}',
   'body.support-mode{background:#0b1220!important;color:#e5e7eb}',
   'body.support-mode #support-brand{display:flex!important}',
-  'body.support-mode header{background:#0b1220!important;border-color:#f97316!important}',
+  'body.support-mode header{background:#0b1220!important;border-color:#374151!important}',
   'body.support-mode header>div>*:not(#support-brand){display:none!important}',
   'body.support-mode nav{display:none!important}',
-  'body.support-mode #tab-inbox>div>div:first-child,body.support-mode #tab-dm>div>div:first-child{background:#111827!important;border:1px solid #f97316}',
+  'body.support-mode #tab-inbox>div>div:first-child,body.support-mode #tab-dm>div>div:first-child{background:#111827!important;border:1px solid #374151}',
   'body.support-mode #tab-inbox button[aria-label="Артқа"]{display:none!important}',
   'body.support-mode #inbox-list{background:#111827!important;border-color:#1f2937!important}',
   'body.support-mode #inbox-list>div{border-color:#1f2937!important}',
@@ -3045,7 +3054,7 @@ const _rpf=renderProfile;renderProfile=function(){_rpf();dmBadge();};
   'body.support-mode #inbox-list .text-gray-500,body.support-mode #inbox-list p{color:#9ca3af!important}',
   'body.support-mode #dm-list{background:#0b1220!important}',
   'body.support-mode #dm-list .dm-msg[style*="background:#fff"]{background:#1f2937!important;color:#f3f4f6!important;border-color:#374151!important}',
-  'body.support-mode #dm-list p{color:#fbbf24!important}',
+  'body.support-mode #dm-list p{color:#ffffff!important}',
   'body.support-mode #dm-list div.text-center>span{background:#1f2937!important;color:#9ca3af!important}',
   'body.support-mode #dm-composer{background:#111827!important;border-color:#1f2937!important}',
   'body.support-mode #dm-composer textarea,body.support-mode #dm-composer input[type=text]{background:#1f2937!important;color:#f3f4f6!important;border-color:#374151!important}',
@@ -3058,7 +3067,7 @@ const _rpf=renderProfile;renderProfile=function(){_rpf();dmBadge();};
  function ensureBrand(){
   if($('support-brand'))return;const host=document.querySelector('header > div');if(!host)return;
   const d=document.createElement('div');d.id='support-brand';d.style.cssText='align-items:center;gap:10px;width:100%';
-  d.innerHTML='<img src="'+SUPPORT_AVATAR+'" style="width:38px;height:38px;border-radius:99px;flex:none" alt=""><div style="flex:1;min-width:0"><div class="kg-brand">Kazakh Global</div><div id="support-sub" style="font-size:11px;color:#fbbf24;font-weight:700"></div></div><button type="button" id="support-logout" style="padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;background:#1f2937;color:#f3f4f6;border:1px solid #374151"></button>';
+  d.innerHTML='<img src="'+SUPPORT_AVATAR+'" style="width:38px;height:38px;border-radius:99px;flex:none" alt=""><div style="flex:1;min-width:0"><div class="kg-brand">Kazakh Global</div><div id="support-sub" style="font-size:11px;color:#ffffff;font-weight:700"></div></div><button type="button" id="support-logout" style="padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;background:#1f2937;color:#f3f4f6;border:1px solid #374151"></button>';
   host.appendChild(d);
   $('support-logout').addEventListener('click',()=>{if(window.handleLogout)window.handleLogout();});
  }
@@ -3194,10 +3203,10 @@ body.support-mode .sup-tools{display:block;margin-bottom:10px}
 .sup-badge{display:inline-block;margin-left:5px;background:#dc2626;color:#fff;font-size:10px;border-radius:99px;padding:0 6px;min-width:16px}
 .tr-wrap{margin-top:4px}
 .tr-btn{font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(245,158,11,.2);color:#f97316;border:1px solid rgba(245,158,11,.5)}
-body.support-mode .tr-btn{color:#fbbf24}
+body.support-mode .tr-btn{color:#ffffff}
 .tr-out{display:none;margin-top:3px;padding:4px 7px;border-radius:8px;background:rgba(245,158,11,.15);font-size:12px;font-style:italic;border-left:3px solid #f59e0b;-webkit-user-select:text;user-select:text}
 body.support-mode #tab-feed button[aria-label="Артқа"]{display:none!important}
-body.support-mode #tab-feed h2{color:#fbbf24}
+body.support-mode #tab-feed h2{color:#ffffff}
 body.support-mode #feed-list>div{background:#111827!important;border-color:#1f2937!important;color:#e5e7eb}
 body.support-mode #feed-composer{background:#111827!important;border-color:#1f2937!important}
 body.support-mode #feed-composer textarea{background:#1f2937!important;color:#f3f4f6!important;border-color:#374151!important}`;
@@ -3529,15 +3538,15 @@ document.addEventListener('change',e=>{
  .sp-pop{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}
  .sp-pop>div{width:100%;max-width:340px;border-radius:20px;padding:20px;text-align:center;max-height:85vh;overflow-y:auto}
  .sp-pop img{width:110px;height:110px;border-radius:18px;object-fit:cover;margin:0 auto 10px;display:block;border:1px solid #e5e7eb}
- body.support-mode .sp-head h2{color:#fbbf24}
+ body.support-mode .sp-head h2{color:#ffffff}
  body.support-mode .sp-card{background:#111827;border-color:#1f2937;color:#e5e7eb}
  body.support-mode .sp-desc{color:#9ca3af}
- body.support-mode .sp-price{color:#fbbf24}
+ body.support-mode .sp-price{color:#ffffff}
  body.support-mode .sp-del,body.support-mode .sp-edit{background:#1f2937;border-color:#374151;color:#d1d5db}
  body.support-mode .sp-del{color:#f87171}
- body.support-mode .sp-form{background:#1c1408;border-color:#f97316}
+ body.support-mode .sp-form{background:#111827;border-color:#374151}
  body.support-mode .sp-form input,body.support-mode .sp-form textarea,body.support-mode .sp-form select{background:#1f2937;color:#f3f4f6;border-color:#374151}
- body.support-mode .sp-drop{background:#1f2937;color:#fbbf24}
+ body.support-mode .sp-drop{background:#1f2937;color:#ffffff}
  body.support-mode .sp-logo{background:#1f2937;border-color:#374151}
  body.support-mode .sp-back{display:none}
  body.dark .sp-card{background:#1f2937;border-color:#374151;color:#e5e7eb}
@@ -4258,7 +4267,7 @@ var ALL=SEA.concat(HOL);
   '@keyframes kgBnGlow{0%,100%{opacity:.85}50%{opacity:1}}'+
   '@media (prefers-reduced-motion:reduce){.kg-sun,.kg-lan,.kg-moon,.kg-garland i{animation:none!important}}'+
   '.bn-sec{font-weight:900;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#f97316;margin:20px 2px 10px}'+
-  'body.support-mode .bn-sec{color:#fbbf24}'+
+  'body.support-mode .bn-sec{color:#ffffff}'+
   '.bn-card .t2{position:relative;z-index:2;display:block;font-size:11px;opacity:.9;margin-top:3px}';
  document.head.appendChild(st);
 
@@ -4437,7 +4446,7 @@ var BANKX={halyk:{name:'',value:''},freedom:{name:'',value:''}},PEND=[],pendSeen
  '.kg-hint2{font-size:12px;color:#6b7280;text-align:center;margin:0 0 10px}'+
  '.kgp-ov{position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.7);display:flex;padding:14px;overflow-y:auto}'+
  '.kgp-card{width:100%;max-width:25rem;margin:auto;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;background:#fff;color:#111827}'+
- 'body.dark .kgp-card,body.support-mode .kgp-card{background:#111827;color:#f3f4f6;border:1px solid #f97316}'+
+ 'body.dark .kgp-card,body.support-mode .kgp-card{background:#111827;color:#f3f4f6;border:1px solid #374151}'+
  '.kgp-card h3{font-weight:900;font-size:17px}'+
  '.kgp-kaspi{background:linear-gradient(135deg,#f14635 0%,#b91c1c 100%);color:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 20px rgba(185,28,28,.35)}'+
  '.kgp-kaspi .lg{font-weight:900;font-size:18px;letter-spacing:.02em}'+
