@@ -556,21 +556,27 @@ V.settings=async function(q,v){
 A.saveRate=function(){var n=Number($('#rt').value);if(!(n>0)){toast('Дұрыс сан жазыңыз');return;}S.rate=n;store('kg_rate',String(n));toast('Сақталды');};
 
 /* ---------- Кіру ---------- */
+var STAFF_UID='969951b5-4c66-415b-92a7-4d123b802e69';
 async function enter(session){
  S.me=session.user;
- try{await rpc('admin_stats');}catch(e){
-  var m=(e&&e.message)||'';await sb.auth.signOut();
-  $('#app').classList.add('hide');$('#login').classList.remove('hide');
-  $('#lerr').textContent=/admin|permission|NOPERM|42501|staff/i.test(m)?'Бұл аккаунтқа қолдау қызметінің рұқсаты жоқ.':'Қате: '+m;
-  return;
+ var perm=false,raw='';
+ try{await rpc('admin_stats');}catch(e){raw=(e&&(e.message||e.details||e.code))||String(e);perm=/NOPERM|42501|permission|not allowed|staff|forbidden|denied/i.test(raw);
+  if(!perm&&!/PGRST202|does not exist|Could not find/i.test(raw))raw+=' (енді де кіруге рұқсат)';
+  if(perm||/PGRST202|does not exist|Could not find/i.test(raw)){
+   var uid=S.me.id,mine=uid.toLowerCase()===STAFF_UID;
+   await sb.auth.signOut();
+   $('#app').classList.add('hide');$('#login').classList.remove('hide');
+   $('#lerr').innerHTML='Кіру мүмкін болмады.<br><b>Сіздің UID:</b> '+esc(uid)+'<br><b>Қолдау UID:</b> '+STAFF_UID+'<br>'+(mine?'UID дұрыс, бірақ серверде <b>supabase_staff_admin.sql</b> іске қосылмаған немесе осы UID қызметкер ретінде тіркелмеген. Supabase → SQL Editor ішінде файлды іске қосыңыз.':'Бұл — қолдау аккаунты емес. Қолдау аккаунтының email-ымен кіріңіз немесе UID-ті SQL ішіндегі қызметкерлер тізіміне қосыңыз.')+'<br><small>Сервер жауабы: '+esc(raw)+'</small>';
+   return;
+  }
  }
  $('#login').classList.add('hide');$('#app').classList.remove('hide');$('#me').textContent=S.me.email;
  paintNav();render();refreshPending();
 }
 $('#lf').addEventListener('submit',async function(e){
  e.preventDefault();var b=$('#lb');b.disabled=true;b.textContent='Кіруде…';$('#lerr').textContent='';
- try{var r=await sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(r.error)throw r.error;await enter(r.data.session);}
- catch(er){$('#lerr').textContent=/Invalid login/i.test(er.message)?'Email немесе құпиясөз қате':'Қате: '+er.message;}
+ try{var r=await sb.auth.signInWithPassword({email:$('#le').value.trim().toLowerCase(),password:$('#lp').value});if(r.error)throw r.error;await enter(r.data.session);}
+ catch(er){$('#lerr').textContent=/Invalid login/i.test(er.message)?'Email немесе құпиясөз қате':/not confirmed/i.test(er.message)?'Пошта расталмаған. Supabase → Authentication → Users ішінде растаңыз.':'Қате: '+er.message;}
  b.disabled=false;b.textContent='Кіру';
 });
 if(store('kg_dark')==='1')document.body.classList.add('dark');
