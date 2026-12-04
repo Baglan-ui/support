@@ -4863,106 +4863,233 @@ body.dark .sx-img{background:#111827}
 })();
 </script>
 
-<!-- ===== KG ADMIN: қолдау сайтының дерекқор панелі (тек қолдау аккаунты үшін) ===== -->
-<style id="kgadm-css">
-#kgadm-fab{position:fixed;right:14px;bottom:84px;z-index:9000;background:#f59e0b;color:#fff;font-weight:800;font-size:13px;border:0;border-radius:999px;padding:11px 16px;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
-#kgadm{position:fixed;inset:0;z-index:10050;background:#f3f4f6;color:#111827;display:none;flex-direction:column;font-family:system-ui,sans-serif}
-#kgadm.on{display:flex}
-#kgadm *{box-sizing:border-box}
-#kgadm .hd{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#111827;color:#fff;flex-wrap:wrap}
-#kgadm .hd b{font-size:15px;flex:1}
-#kgadm .hd button{background:#374151;color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:12px;cursor:pointer}
-#kgadm .hd button.act{background:#f59e0b}
-#kgadm .bar{padding:8px 12px;display:flex;gap:8px}
-#kgadm .bar input{flex:1;border:1px solid #d1d5db;border-radius:10px;padding:10px 12px;font-size:14px;background:#fff;color:#111827}
-#kgadm .body{flex:1;overflow:auto;padding:0 12px 16px}
-#kgadm table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:13px}
-#kgadm th{background:#e5e7eb;text-align:left;padding:8px;font-size:11px;text-transform:uppercase;position:sticky;top:0}
-#kgadm td{padding:8px;border-top:1px solid #e5e7eb;vertical-align:middle}
-#kgadm .tb{overflow-x:auto;border-radius:12px}
-#kgadm .b{border:0;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;color:#fff;background:#f59e0b;margin:1px}
-#kgadm .b.g{background:#4b5563}
-#kgadm .pw{color:#6b7280;font-size:12px}
-#kgadm .two{display:flex;gap:10px;height:100%;min-height:300px}
-#kgadm .lst{width:38%;max-width:320px;overflow:auto;background:#fff;border-radius:12px}
-#kgadm .lst div{padding:9px 10px;border-bottom:1px solid #e5e7eb;cursor:pointer;font-size:13px}
-#kgadm .lst div.sel{background:#fef3c7}
-#kgadm .lst small{display:block;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#kgadm .thr{flex:1;overflow:auto;background:#fff;border-radius:12px;padding:10px}
-#kgadm .m{margin:6px 0;padding:7px 10px;border-radius:12px;background:#f3f4f6;max-width:85%;font-size:13px;word-break:break-word;white-space:pre-wrap}
-#kgadm .m.r{margin-left:auto;background:#fef3c7}
-#kgadm .m small{display:block;color:#6b7280;font-size:10px;margin-bottom:2px}
-#kgadm .msg{padding:10px;color:#6b7280;font-size:13px}
-#kgadm .err{background:#fee2e2;color:#991b1b;border-radius:10px;padding:10px;margin:8px 0;font-size:12px;white-space:pre-wrap}
-@media(max-width:640px){#kgadm .two{flex-direction:column;height:auto}#kgadm .lst{width:100%;max-width:none;max-height:35vh}#kgadm .thr{min-height:45vh}}
+<!-- ===== KG BASE: қолдау сайтының дерекқор бөлімі (тек қолдау аккаунты) ===== -->
+<style id="kgb-css">
+#kgb-fab{position:fixed;right:14px;bottom:84px;z-index:9000;width:48px;height:48px;border-radius:50%;background:#f59e0b;color:#fff;border:0;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+#kgb{position:fixed;inset:0;z-index:10050;background:#fff;color:#111827;display:none;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;flex-direction:row}
+#kgb.on{display:flex}
+#kgb *{box-sizing:border-box}
+#kgb-nav{width:72px;flex:none;border-right:1px solid #e5e7eb;background:#fff;display:flex;flex-direction:column;padding:6px 4px;position:relative}
+#kgb-nav .nb{width:100%;height:62px;border:0;background:transparent;color:#6b7280;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600;cursor:pointer;margin-bottom:4px}
+#kgb-nav .nb.act{background:#fef3c7;color:#b45309}
+#kgb-nav .nb:hover{background:#f3f4f6}
+#kgb-nav .nb.act:hover{background:#fef3c7}
+#kgb-nav .more{margin-top:auto;margin-bottom:0}
+#kgb-more{position:absolute;left:76px;bottom:6px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:6px;display:none;min-width:170px;z-index:5}
+#kgb-more.on{display:block}
+#kgb-more button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:600;color:#374151;cursor:pointer;text-align:left}
+#kgb-more button:hover,#kgb-more button.act{background:#fef3c7;color:#b45309}
+#kgb-main{flex:1;min-width:0;display:flex;flex-direction:column;background:#f9fafb}
+#kgb-top{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#fff;border-bottom:1px solid #e5e7eb;flex-wrap:wrap}
+#kgb-top .sw{flex:1;min-width:140px;position:relative}
+#kgb-top .sw svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#9ca3af}
+#kgb-q{width:100%;border:1px solid #d1d5db;border-radius:12px;padding:10px 12px 10px 34px;font-size:14px;background:#fff;color:#111827;outline:none}
+#kgb-q:focus{border-color:#f59e0b}
+#kgb-top .ib{width:40px;height:40px;border:1px solid #d1d5db;background:#fff;border-radius:12px;color:#374151;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#kgb-top select{border:1px solid #d1d5db;border-radius:12px;padding:9px 8px;font-size:13px;background:#fff;color:#111827}
+#kgb-b{flex:1;overflow:auto;padding:12px}
+#kgb .sum{font-size:12px;color:#6b7280;margin:0 2px 8px}
+#kgb .row{background:#fff;border:1px solid #e5e7eb;border-radius:14px;margin-bottom:8px;overflow:hidden}
+#kgb .rh{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;flex-wrap:wrap}
+#kgb .av{width:38px;height:38px;border-radius:50%;background:#fde68a;color:#92400e;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;font-size:14px}
+#kgb .av img{width:100%;height:100%;object-fit:cover}
+#kgb .nm{flex:1;min-width:140px}
+#kgb .nm b{display:block;font-size:14px}
+#kgb .nm span{display:block;font-size:12px;color:#6b7280;word-break:break-all}
+#kgb .chip{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:#f3f4f6;color:#374151;margin-right:4px}
+#kgb .chip.ok{background:#dcfce7;color:#166534}
+#kgb .chip.no{background:#fee2e2;color:#991b1b}
+#kgb .chip.lg{background:#e0f2fe;color:#075985}
+#kgb .acts{display:flex;gap:6px;flex-wrap:wrap}
+#kgb .b{border:0;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;color:#fff;background:#f59e0b;display:inline-flex;align-items:center;gap:6px}
+#kgb .b.g{background:#fff;color:#374151;border:1px solid #d1d5db}
+#kgb .b.r{background:#ef4444}
+#kgb .b.gr{background:#16a34a}
+#kgb .b:disabled{opacity:.55}
+#kgb .det{border-top:1px solid #e5e7eb;padding:10px 12px;background:#fffbeb}
+#kgb .det table{width:100%;border-collapse:collapse;font-size:13px}
+#kgb .det td{padding:5px 6px;border-bottom:1px solid #fde68a;vertical-align:top}
+#kgb .det td:first-child{width:38%;color:#6b7280;font-weight:600}
+#kgb .det td:last-child{word-break:break-word}
+#kgb .two{display:flex;gap:10px;min-height:320px;height:calc(100vh - 150px)}
+#kgb .lst{width:36%;max-width:340px;overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px}
+#kgb .lst div{padding:9px 10px;border-bottom:1px solid #f3f4f6;cursor:pointer;font-size:13px}
+#kgb .lst div.sel{background:#fef3c7}
+#kgb .lst small{display:block;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kgb .thr{flex:1;overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:10px}
+#kgb .m{margin:6px 0;padding:7px 10px;border-radius:14px;background:#f3f4f6;max-width:85%;font-size:13px;word-break:break-word;white-space:pre-wrap}
+#kgb .m.r{margin-left:auto;background:#fef3c7}
+#kgb .m small{display:block;color:#6b7280;font-size:10px;margin-bottom:2px}
+#kgb .msg{padding:10px;color:#6b7280;font-size:13px}
+#kgb .err{background:#fee2e2;color:#991b1b;border-radius:12px;padding:10px;margin:8px 0;font-size:12px;white-space:pre-wrap}
+#kgb .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin-bottom:10px}
+#kgb .card label{font-size:12px;font-weight:700;color:#374151;display:block;margin-bottom:4px}
+#kgb .card input[type=number]{width:110px;border:1px solid #d1d5db;border-radius:10px;padding:8px;font-size:14px;background:#fff;color:#111827}
+#kgb .fr{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+#kgb .pr{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #f3f4f6;font-size:13px}
+#kgb .pr:last-child{border-bottom:0}
+#kgb .pr .t{flex:1;min-width:0}
+#kgb .pr .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kgb .pr .t span{font-size:11px;color:#6b7280}
+#kgb .pr s{color:#9ca3af;font-size:12px;margin-right:6px}
+#kgb .pr input[type=checkbox]{width:18px;height:18px;accent-color:#f59e0b}
+#kgb .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden}
+#kgb-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;z-index:10100;display:none}
+@media(max-width:767px){
+ #kgb{flex-direction:column}
+ #kgb-nav{order:2;width:100%;height:64px;flex-direction:row;border-right:0;border-top:1px solid #e5e7eb;padding:4px}
+ #kgb-main{order:1}
+ #kgb-nav .nb{width:72px;height:54px;margin:0 2px 0 0}
+ #kgb-nav .more{margin:0 0 0 auto}
+ #kgb-more{left:auto;right:6px;bottom:68px}
+ #kgb .two{flex-direction:column;height:auto}
+ #kgb .lst{width:100%;max-width:none;max-height:34vh}
+ #kgb .thr{min-height:45vh}
+}
 </style>
-<script id="kgadm-js">
+<script id="kgb-js">
 (function(){
+ 'use strict';
  var $=function(s,r){return (r||document).querySelector(s);};
  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
  var fmt=function(x){if(!x)return '—';try{return new Date(x).toLocaleString('kk-KZ',{dateStyle:'short',timeStyle:'short'});}catch(e){return x;}};
- var users=[],umap={},tab='users',dmCache=null,selKey=null,loaded=false;
+ var kzt=function(n){return n==null?'—':Math.round(Number(n)).toLocaleString('ru')+' ₸';};
+ var P={users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  store:'<path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>',
+  msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+  tag:'<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>',
+  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',
+  db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>',
+  ref:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'};
+ var ic=function(n,s){return '<svg viewBox="0 0 24 24" width="'+(s||20)+'" height="'+(s||20)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>';};
+ var NAV=[{id:'users',t:'Қолданушылар',i:'users'},{id:'sellers',t:'Сатушылар',i:'store'},{id:'dm',t:'Хаттар',i:'msg'},{id:'world',t:'Әлемдік чат',i:'globe'},{id:'disc',t:'Жеңілдіктер',i:'tag'}];
+ var PH={users:'Аты, тегі, лақап аты немесе email бойынша іздеу',sellers:'Сатушыны аты немесе email бойынша іздеу',dm:'Есім немесе хат мәтіні бойынша іздеу',world:'Әлемдік чаттан іздеу',disc:'Өнім немесе сатушы аты бойынша іздеу'};
+ var tab='users',users=[],umap={},loaded=false,openId={},selKey=null,dmCache=null,prods=null,pick={},fLang='',fRole='',moreOn=false;
+ var ROLE={seller:'Сатушы',buyer:'Сатып алушы',courier:'Курьер'};
+ function sb(){return window.sb;}
  function staffOk(){try{return !!(window.KG_STAFF&&typeof currentUser!=='undefined'&&currentUser&&window.KG_STAFF.allowed(currentUser)&&window.sb);}catch(e){return false;}}
- function uname(id){var u=umap[id];if(!u)return String(id||'').slice(0,8);var n=((u.name||'')+' '+(u.surname||'')).trim();return n||u.nickname||u.email||String(id).slice(0,8);}
- function errBox(e){var m=(e&&(e.message||e.details))||String(e);var hint=/admin_list_users|is_staff|NOPERM|42501|row-level|permission|PGRST202|does not exist/i.test(m)?'\n\nSupabase → SQL Editor ішінде supabase_staff_admin.sql файлын іске қосыңыз және қолдау аккаунтымен кіріңіз.':'';return '<div class="err">Қате: '+esc(m)+esc(hint)+'</div>';}
+ function toast(m){var t=$('#kgb-toast');if(!t){t=document.createElement('div');t.id='kgb-toast';document.body.appendChild(t);}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2600);}
+ function fullName(u){var p=u.profile||{};return ((p.name||'')+' '+(p.surname||'')).trim();}
+ function uname(id){var u=umap[id];if(!u)return String(id||'').slice(0,8);var p=u.profile||{};return fullName(u)||p.nickname||u.email||String(id).slice(0,8);}
+ function errBox(e){var m=(e&&(e.message||e.details))||String(e);var hint=/admin_|is_staff|NOPERM|42501|row-level|permission|PGRST202|does not exist|column/i.test(m)?'\n\nSupabase → SQL Editor ішінде supabase_staff_admin.sql файлын іске қосыңыз және қолдау аккаунтымен кіріңіз.':'';return '<div class="err">Қате: '+esc(m+hint)+'</div>';}
 
  function build(){
-  if($('#kgadm'))return;
-  var d=document.createElement('div');d.id='kgadm';
-  d.innerHTML='<div class="hd"><b>🗄 Kazakh Global — Дерекқор</b>'+
-   '<button data-t="users" class="act">Қолданушылар</button><button data-t="dm">Барлық хаттар</button><button data-t="world">Әлемдік чат</button><button id="kgadm-x">✕ Жабу</button></div>'+
-   '<div class="bar"><input id="kgadm-q" placeholder="Аты, тегі, лақап аты, email немесе хат мәтіні бойынша іздеу…"><button class="b g" id="kgadm-r">↻</button></div>'+
-   '<div class="body" id="kgadm-b"></div>';
+  if($('#kgb'))return;
+  var d=document.createElement('div');d.id='kgb';
+  d.innerHTML='<nav id="kgb-nav"></nav><div id="kgb-main"><div id="kgb-top"><div class="sw">'+ic('search',16)+'<input id="kgb-q" autocomplete="off"></div><span id="kgb-flt"></span><button class="ib" id="kgb-r" title="Жаңарту">'+ic('ref',18)+'</button><button class="ib" id="kgb-x" title="Жабу">'+ic('x',18)+'</button></div><div id="kgb-b"></div></div>';
   document.body.appendChild(d);
-  d.querySelectorAll('.hd [data-t]').forEach(function(b){b.onclick=function(){tab=b.getAttribute('data-t');selKey=null;d.querySelectorAll('.hd [data-t]').forEach(function(x){x.classList.toggle('act',x===b);});render();};});
-  $('#kgadm-x').onclick=function(){d.classList.remove('on');};
-  $('#kgadm-q').oninput=function(){render();};
-  $('#kgadm-r').onclick=function(){loaded=false;dmCache=null;open();};
+  $('#kgb-x').onclick=function(){d.classList.remove('on');};
+  $('#kgb-q').oninput=function(){render();};
+  $('#kgb-r').onclick=function(){loaded=false;dmCache=null;prods=null;open();};
+  window.addEventListener('resize',function(){if(d.classList.contains('on'))paintNav();});
+  document.addEventListener('click',function(e){if(moreOn&&!e.target.closest('#kgb-more')&&!e.target.closest('.more')){moreOn=false;paintNav();}});
+ }
+ function go(id){tab=id;selKey=null;moreOn=false;$('#kgb-q').value='';$('#kgb-q').placeholder=PH[id];paintNav();render();}
+ function paintNav(){
+  var nav=$('#kgb-nav');if(!nav)return;
+  var mob=window.innerWidth<768,size=mob?74:66,avail=(mob?nav.clientWidth:nav.clientHeight)-8;
+  var cap=Math.max(2,Math.floor(avail/size)),main=NAV,extra=[];
+  if(NAV.length>cap){main=NAV.slice(0,cap-1);extra=NAV.slice(cap-1);}
+  var h=main.map(function(n){return '<button class="nb'+(n.id===tab?' act':'')+'" data-go="'+n.id+'">'+ic(n.i,22)+'<span>'+esc(n.t)+'</span></button>';}).join('');
+  if(extra.length)h+='<button class="nb more'+(extra.some(function(n){return n.id===tab;})?' act':'')+'" id="kgb-mb">'+ic('menu',22)+'<span>Тағы</span></button>'+
+   '<div id="kgb-more" class="'+(moreOn?'on':'')+'">'+extra.map(function(n){return '<button class="'+(n.id===tab?'act':'')+'" data-go="'+n.id+'">'+ic(n.i,18)+esc(n.t)+'</button>';}).join('')+'</div>';
+  nav.innerHTML=h;
+  nav.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(b.getAttribute('data-go'));};});
+  var mb=$('#kgb-mb');if(mb)mb.onclick=function(e){e.stopPropagation();moreOn=!moreOn;paintNav();};
  }
  async function loadUsers(){
-  var r=await window.sb.rpc('admin_list_users',{q:''});
+  var r=await sb().rpc('admin_list_users',{q:''});
   if(r.error)throw r.error;
   users=r.data||[];umap={};users.forEach(function(u){umap[u.id]=u;});loaded=true;
  }
  async function open(){
-  build();$('#kgadm').classList.add('on');
-  var b=$('#kgadm-b');b.innerHTML='<div class="msg">Жүктелуде…</div>';
+  build();$('#kgb').classList.add('on');$('#kgb-q').placeholder=PH[tab];paintNav();
+  var b=$('#kgb-b');b.innerHTML='<div class="msg">Жүктелуде…</div>';
   try{if(!loaded)await loadUsers();}catch(e){b.innerHTML=errBox(e);return;}
   render();
  }
  function render(){
-  var q=($('#kgadm-q').value||'').trim().toLowerCase(),b=$('#kgadm-b');
-  if(tab==='users')return renderUsers(q,b);
+  var q=($('#kgb-q').value||'').trim().toLowerCase(),b=$('#kgb-b'),f=$('#kgb-flt');
+  f.innerHTML='';
+  if(tab==='users'){
+   f.innerHTML='<select id="kgb-fl"><option value="">Барлық тіл</option><option value="kk">KZ</option><option value="ru">RU</option><option value="en">EN</option></select> <select id="kgb-fr"><option value="">Барлық рөл</option><option value="buyer">Сатып алушы</option><option value="seller">Сатушы</option><option value="courier">Курьер</option></select>';
+   $('#kgb-fl').value=fLang;$('#kgb-fr').value=fRole;
+   $('#kgb-fl').onchange=function(){fLang=this.value;render();};$('#kgb-fr').onchange=function(){fRole=this.value;render();};
+  }
+  if(tab==='users')return renderUsers(q,b,false);
+  if(tab==='sellers')return renderUsers(q,b,true);
   if(tab==='dm')return renderDm(q,b,null);
-  return renderWorld(q,b);
+  if(tab==='world')return renderWorld(q,b);
+  return renderDisc(q,b);
  }
- function renderUsers(q,b){
-  var rows=users.filter(function(u){if(!q)return true;return [u.name,u.surname,u.nickname,u.email,((u.name||'')+' '+(u.surname||''))].some(function(x){return String(x||'').toLowerCase().indexOf(q)>=0;});});
-  var h='<div class="msg">Барлығы: '+users.length+' · көрсетілген: '+rows.length+'</div><div class="tb"><table><tr><th>Аты</th><th>Email</th><th>Рөл</th><th>Тіркелген</th><th>Соңғы кіру</th><th>Пароль</th><th></th></tr>';
-  rows.forEach(function(u){
-   h+='<tr><td><b>'+esc(((u.name||'')+' '+(u.surname||'')).trim()||'—')+'</b><br><span class="pw">'+esc(u.nickname||'')+'</span></td><td>'+esc(u.email)+(u.confirmed?'':' <span class="pw">(расталмаған)</span>')+'</td><td>'+esc(u.role||'')+'</td><td>'+fmt(u.created_at)+'</td><td>'+fmt(u.last_sign_in_at)+'</td><td class="pw">🔒 жасырын<br>(хэш)</td>'+
-    '<td><button class="b" data-code="'+esc(u.email)+'">Код жіберу</button><button class="b g" data-chat="'+esc(u.id)+'">Хаттары</button></td></tr>';
+ function match(u,q){if(!q)return true;var p=u.profile||{};return [p.name,p.surname,p.nickname,u.email,fullName(u)].some(function(x){return String(x||'').toLowerCase().indexOf(q)>=0;});}
+ function details(u){
+  var p=u.profile||{},m=u.meta||{},rows=[],used={id:1,avatar_url:1,role:1,lang:1,name:1,surname:1,nickname:1,iin:1,password:1,pass:1};
+  var add=function(k,v){if(v==null||v==='')return;rows.push([k,v]);};
+  add('Аты-жөні',fullName(u));add('Лақап аты',p.nickname);add('Email',u.email+(u.confirmed?'':' (расталмаған)'));
+  add('Рөл',ROLE[p.role]||p.role);add('Тіл',(u.lang||'').toUpperCase()||'белгісіз');
+  add('ЖСН',u.iin);add('Туған күні',u.birth?new Date(u.birth).toLocaleDateString('kk-KZ'):'');add('Жасы',u.age);
+  add('Тіркелген',fmt(u.created_at));add('Соңғы кіру',fmt(u.last_sign_in_at));
+  add('Өнім саны',u.products);
+  add('Сатушы рұқсаты',u.permit?'Бар':'Жоқ');add('Тексеру',u.vstatus);
+  Object.keys(p).forEach(function(k){if(used[k])return;var v=p[k];if(typeof v==='object')return;add(k,String(v).slice(0,300));});
+  Object.keys(m).forEach(function(k){if(used[k]||p[k]!=null||/password|iin|email_verified|sub$/i.test(k))return;var v=m[k];if(typeof v==='object')return;add(k,String(v).slice(0,300));});
+  var h='<div class="det"><table>'+rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('')+
+   '<tr><td>Пароль</td><td>Сақталмайды: Supabase оны хэш түрінде ұстайды, оқу мүмкін емес. Алмастыру үшін «Код жіберу» батырмасын басыңыз.</td></tr></table>';
+  if(u.vdoc)h+='<div style="margin-top:8px"><button class="b g" data-doc="'+esc(u.vdoc)+'">Құжатты ашу (PDF)</button></div>';
+  return h+'</div>';
+ }
+ function renderUsers(q,b,sellersOnly){
+  var rows=users.filter(function(u){
+   var p=u.profile||{};
+   if(sellersOnly&&p.role!=='seller')return false;
+   if(!sellersOnly&&fRole&&p.role!==fRole)return false;
+   if(!sellersOnly&&fLang&&u.lang!==fLang)return false;
+   return match(u,q);
   });
-  b.innerHTML=h+'</table></div>';
-  b.querySelectorAll('[data-code]').forEach(function(x){x.onclick=function(){sendCode(x.getAttribute('data-code'),x);};});
-  b.querySelectorAll('[data-chat]').forEach(function(x){x.onclick=function(){userChats(x.getAttribute('data-chat'));};});
+  var allow=rows.filter(function(u){return u.permit;}).length;
+  var h='<div class="sum">'+(sellersOnly?'Сатушы: '+rows.length+' · рұқсаты бар: '+allow:'Барлығы: '+users.length+' · көрсетілген: '+rows.length)+'</div>';
+  rows.forEach(function(u){
+   var p=u.profile||{},nm=fullName(u)||p.nickname||'—',init=(nm[0]||'?').toUpperCase();
+   var av=p.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc(init);
+   h+='<div class="row" data-id="'+u.id+'"><div class="rh" data-t="'+u.id+'"><div class="av">'+av+'</div><div class="nm"><b>'+esc(nm)+'</b><span>'+esc(u.email)+'</span></div><div>'+
+    '<span class="chip">'+esc(ROLE[p.role]||p.role||'—')+'</span><span class="chip lg">'+esc((u.lang||'?').toUpperCase())+'</span>'+
+    (p.role==='seller'?'<span class="chip '+(u.permit?'ok':'no')+'">'+(u.permit?'Рұқсат бар':'Рұқсат жоқ')+'</span>':'')+'</div><div class="acts">'+
+    (sellersOnly?'<button class="b '+(u.permit?'r':'gr')+'" data-pm="'+u.id+'">'+(u.permit?'Рұқсатты алу':'Рұқсат беру')+'</button>':'')+
+    '<button class="b" data-code="'+esc(u.email)+'">'+ic('mail',14)+'Код жіберу</button><button class="b g" data-chat="'+u.id+'">'+ic('msg',14)+'Хаттары</button></div></div>'+(openId[u.id]?details(u):'')+'</div>';
+  });
+  b.innerHTML=h;
+  b.querySelectorAll('[data-t]').forEach(function(x){x.onclick=function(e){if(e.target.closest('button'))return;var id=x.getAttribute('data-t');openId[id]=!openId[id];render();};});
+  b.querySelectorAll('[data-code]').forEach(function(x){x.onclick=function(e){e.stopPropagation();sendCode(x.getAttribute('data-code'),x);};});
+  b.querySelectorAll('[data-chat]').forEach(function(x){x.onclick=function(e){e.stopPropagation();userChats(x.getAttribute('data-chat'));};});
+  b.querySelectorAll('[data-pm]').forEach(function(x){x.onclick=function(e){e.stopPropagation();setPermit(x.getAttribute('data-pm'),x);};});
+  b.querySelectorAll('[data-doc]').forEach(function(x){x.onclick=async function(){var r=await sb().storage.from('seller-docs').createSignedUrl(x.getAttribute('data-doc'),300);if(r.error)toast('Құжат ашылмады');else window.open(r.data.signedUrl,'_blank','noopener');};});
+ }
+ async function setPermit(id,btn){
+  var u=umap[id],to=!u.permit;btn.disabled=true;
+  var r=await sb().rpc('admin_set_permit',{p_user:id,p_allowed:to});
+  if(r.error){toast('Қате: '+r.error.message);btn.disabled=false;return;}
+  u.permit=to;toast(to?'Рұқсат берілді':'Рұқсат алынды');render();
  }
  async function sendCode(email,btn){
   if(!confirm(email+' поштасына парольді алмастыру коды/сілтемесі жіберілсін бе?'))return;
-  btn.disabled=true;var t=btn.textContent;btn.textContent='…';
-  try{var r=await window.sb.auth.resetPasswordForEmail(String(email).toLowerCase(),{redirectTo:location.origin+location.pathname.replace(/[^\/]*$/,'')+'OTANIC_GLOBAL_.html'});
-   if(r.error)throw r.error;btn.textContent='✓ Жіберілді';}
-  catch(e){alert('Жіберілмеді: '+((e&&e.message)||e));btn.textContent=t;}
-  setTimeout(function(){btn.disabled=false;btn.textContent=t;},4000);
+  btn.disabled=true;
+  try{var r=await sb().auth.resetPasswordForEmail(String(email).toLowerCase(),{redirectTo:location.origin+location.pathname.replace(/[^\/]*$/,'')+'OTANIC_GLOBAL_.html'});
+   if(r.error)throw r.error;toast('Жіберілді: '+email);}
+  catch(e){toast('Жіберілмеді: '+((e&&e.message)||e));}
+  setTimeout(function(){btn.disabled=false;},4000);
  }
  async function getDm(uid){
-  var qy=window.sb.from('direct_messages').select('id,sender_id,recipient_id,body,created_at,image_url').order('created_at',{ascending:false}).limit(uid?3000:5000);
+  var qy=sb().from('direct_messages').select('id,sender_id,recipient_id,body,created_at,image_url').order('created_at',{ascending:false}).limit(uid?3000:5000);
   if(uid)qy=qy.or('sender_id.eq.'+uid+',recipient_id.eq.'+uid);
   var r=await qy;if(r.error)throw r.error;return r.data||[];
  }
  async function userChats(uid){
-  tab='dm';selKey=null;document.querySelectorAll('#kgadm .hd [data-t]').forEach(function(x){x.classList.toggle('act',x.getAttribute('data-t')==='dm');});
-  $('#kgadm-q').value='';var b=$('#kgadm-b');b.innerHTML='<div class="msg">Жүктелуде…</div>';
+  tab='dm';selKey=null;paintNav();$('#kgb-q').value='';$('#kgb-q').placeholder=PH.dm;$('#kgb-flt').innerHTML='';
+  var b=$('#kgb-b');b.innerHTML='<div class="msg">Жүктелуде…</div>';
   try{renderDm('',b,uid,await getDm(uid));}catch(e){b.innerHTML=errBox(e);}
  }
  async function renderDm(q,b,uid,rows){
@@ -4977,11 +5104,11 @@ body.dark .sx-img{background:#111827}
    return ids.some(function(i){var u=umap[i]||{};return [uname(i),u.email].some(function(x){return String(x||'').toLowerCase().indexOf(q)>=0;});})||th[k].some(function(m){return String(m.body||'').toLowerCase().indexOf(q)>=0;});
   }).sort(function(a,c){return new Date(th[c][0].created_at)-new Date(th[a][0].created_at);});
   if(!selKey||!th[selKey])selKey=keys[0]||null;
-  var h='<div class="msg">'+(uid?'Қолданушы: <b>'+esc(uname(uid))+'</b> · ':'')+'Диалог: '+keys.length+'</div><div class="two"><div class="lst">';
-  keys.forEach(function(k){var ids=k.split('|'),last=th[k][0];h+='<div data-k="'+k+'" class="'+(k===selKey?'sel':'')+'"><b>'+esc(uname(ids[0]))+' ↔ '+esc(uname(ids[1]))+'</b><small>'+esc((last.body||'📎').slice(0,60))+'</small><small>'+fmt(last.created_at)+'</small></div>';});
+  var h='<div class="sum">'+(uid?'Қолданушы: <b>'+esc(uname(uid))+'</b> · ':'')+'Диалог: '+keys.length+'</div><div class="two"><div class="lst">';
+  keys.forEach(function(k){var ids=k.split('|'),last=th[k][0];h+='<div data-k="'+k+'" class="'+(k===selKey?'sel':'')+'"><b>'+esc(uname(ids[0]))+' ↔ '+esc(uname(ids[1]))+'</b><small>'+esc((last.body||'(сурет)').slice(0,60))+'</small><small>'+fmt(last.created_at)+'</small></div>';});
   h+='</div><div class="thr">';
   if(selKey){var ms=th[selKey].slice().reverse(),first=selKey.split('|')[0];
-   ms.forEach(function(m){h+='<div class="m'+(m.sender_id===first?'':' r')+'"><small>'+esc(uname(m.sender_id))+' · '+fmt(m.created_at)+'</small>'+esc(m.body||'')+(m.image_url?'<br><a href="'+esc(m.image_url)+'" target="_blank" rel="noopener">🖼 сурет</a>':'')+'</div>';});}
+   ms.forEach(function(m){h+='<div class="m'+(m.sender_id===first?'':' r')+'"><small>'+esc(uname(m.sender_id))+' · '+fmt(m.created_at)+'</small>'+esc(m.body||'')+(m.image_url?'<br><a href="'+esc(m.image_url)+'" target="_blank" rel="noopener">сурет</a>':'')+'</div>';});}
   else h+='<div class="msg">Хат жоқ</div>';
   b.innerHTML=h+'</div></div>';
   b.querySelectorAll('.lst [data-k]').forEach(function(x){x.onclick=function(){selKey=x.getAttribute('data-k');renderDm(q,b,uid,rows);};});
@@ -4989,19 +5116,213 @@ body.dark .sx-img{background:#111827}
  }
  async function renderWorld(q,b){
   b.innerHTML='<div class="msg">Жүктелуде…</div>';
-  var r=await window.sb.from('chat_messages').select('id,user_id,name,role,text,created_at,deleted_at').order('created_at',{ascending:false}).limit(500);
+  var r=await sb().from('chat_messages').select('id,user_id,name,role,text,created_at,deleted_at').order('created_at',{ascending:false}).limit(500);
   if(r.error){b.innerHTML=errBox(r.error);return;}
   var rows=(r.data||[]).filter(function(m){return !q||String(m.text||'').toLowerCase().indexOf(q)>=0||String(m.name||'').toLowerCase().indexOf(q)>=0;});
-  var h='<div class="msg">Хабарлама: '+rows.length+'</div><div class="thr" style="min-height:0">';
+  var h='<div class="sum">Хабарлама: '+rows.length+'</div><div class="thr">';
   rows.forEach(function(m){h+='<div class="m"><small>'+esc(m.name||uname(m.user_id))+' · '+esc(m.role||'')+' · '+fmt(m.created_at)+(m.deleted_at?' · өшірілген':'')+'</small>'+esc(m.text||'')+'</div>';});
   b.innerHTML=h+'</div>';
+ }
+ async function loadProds(){
+  var r=await sb().from('products').select('id,name_kk,price_kzt,old_price_kzt,discount_pct,discount_left,seller_name,stock').order('id',{ascending:false}).limit(3000);
+  if(r.error)throw r.error;prods=r.data||[];
+ }
+ async function renderDisc(q,b){
+  if(!prods){b.innerHTML='<div class="msg">Жүктелуде…</div>';try{await loadProds();}catch(e){b.innerHTML=errBox(e);return;}}
+  var rows=prods.filter(function(p){return !q||String(p.name_kk||'').toLowerCase().indexOf(q)>=0||String(p.seller_name||'').toLowerCase().indexOf(q)>=0;}).slice(0,400);
+  var n=Object.keys(pick).filter(function(k){return pick[k];}).length;
+  var h='<div class="card"><div class="fr"><div><label>Жеңілдік, %</label><input type="number" id="kgb-pct" min="1" max="95" value="'+(window.__kgbPct||10)+'"></div>'+
+   '<div><label>Неше өнімге (дана)</label><input type="number" id="kgb-lim" min="0" placeholder="шектеусіз" value="'+(window.__kgbLim||'')+'"></div>'+
+   '<button class="b gr" id="kgb-apply">Таңдалғандарға қолдану ('+n+')</button><button class="b r" id="kgb-clear">Жеңілдікті алу</button></div>'+
+   '<div class="sum" style="margin:10px 0 0">Лимит: осы дана саны сатылғанша баға түсіп тұрады, содан кейін бұрынғы бағаға өздігінен қайтады.</div></div>'+
+   '<div class="sum"><label style="cursor:pointer"><input type="checkbox" id="kgb-all"> Көрсетілгендердің барлығын таңдау</label> · өнім: '+rows.length+'</div><div class="box">';
+  rows.forEach(function(p){
+   h+='<div class="pr"><input type="checkbox" data-p="'+p.id+'"'+(pick[p.id]?' checked':'')+'><div class="t"><b>'+esc(p.name_kk||'—')+'</b><span>'+esc(p.seller_name||'')+' · қалдық: '+(p.stock==null?'—':p.stock)+'</span></div><div>'+
+    (p.old_price_kzt?'<s>'+kzt(p.old_price_kzt)+'</s><b>'+kzt(p.price_kzt)+'</b> <span class="chip ok">-'+p.discount_pct+'%'+(p.discount_left!=null?' · '+p.discount_left+' дана':'')+'</span>':'<b>'+kzt(p.price_kzt)+'</b>')+'</div></div>';
+  });
+  b.innerHTML=h+'</div>';
+  b.querySelectorAll('[data-p]').forEach(function(x){x.onchange=function(){pick[x.getAttribute('data-p')]=x.checked;$('#kgb-apply').textContent='Таңдалғандарға қолдану ('+Object.keys(pick).filter(function(k){return pick[k];}).length+')';};});
+  $('#kgb-all').onchange=function(){var on=this.checked;rows.forEach(function(p){pick[p.id]=on;});renderDisc(q,b);};
+  var ids=function(){return Object.keys(pick).filter(function(k){return pick[k];}).map(Number);};
+  $('#kgb-apply').onclick=async function(){
+   var l=ids();if(!l.length){toast('Өнім таңдаңыз');return;}
+   var pct=parseInt($('#kgb-pct').value,10),lim=parseInt($('#kgb-lim').value,10)||0;window.__kgbPct=pct;window.__kgbLim=lim||'';
+   if(!(pct>=1&&pct<=95)){toast('Жеңілдік 1–95% болсын');return;}
+   var r=await sb().rpc('admin_set_discount',{p_ids:l,p_pct:pct,p_limit:lim});
+   if(r.error){toast('Қате: '+r.error.message);return;}
+   toast('Жеңілдік қойылды: '+r.data+' өнім');pick={};prods=null;renderDisc(q,b);};
+  $('#kgb-clear').onclick=async function(){
+   var l=ids();if(!l.length){toast('Өнім таңдаңыз');return;}
+   var r=await sb().rpc('admin_clear_discount',{p_ids:l});
+   if(r.error){toast('Қате: '+r.error.message);return;}
+   toast('Жеңілдік алынды: '+r.data+' өнім');pick={};prods=null;renderDisc(q,b);};
  }
  var fab=null;
  setInterval(function(){
   var ok=staffOk();
-  if(ok&&!fab){fab=document.createElement('button');fab.id='kgadm-fab';fab.textContent='🗄 База';fab.onclick=open;document.body.appendChild(fab);}
+  if(ok&&!fab){fab=document.createElement('button');fab.id='kgb-fab';fab.innerHTML=ic('db',22);fab.setAttribute('aria-label','Дерекқор');fab.onclick=open;document.body.appendChild(fab);}
   if(fab)fab.style.display=ok?'':'none';
  },700);
+})();
+</script>
+<!-- ===== KG26: ЖСН терезесі, тіл, автоаударма, жеңілдік бағасы ===== -->
+<style id="kg26-css">
+html[data-kg-site="main"] #kgv-card{display:none!important}
+#prof-lang-kk,#prof-lang-ru,#prof-lang-en,#lang-btn-kk,#lang-btn-ru,#lang-btn-en{padding:1px 6px!important;font-size:9px!important;line-height:1.5!important;border-radius:6px!important}
+#lang-select{padding:3px 4px!important;font-size:10px!important;border-radius:8px!important;width:auto!important;flex:none!important;height:26px!important;align-self:center}
+.kg26-ov{position:fixed;inset:0;z-index:10080;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.kg26-box{background:#fff;color:#111827;border-radius:14px;width:100%;max-width:300px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:system-ui,sans-serif}
+.kg26-box h3{margin:0 0 4px;font-size:15px;font-weight:800}
+.kg26-box p{margin:0 0 10px;font-size:12px;color:#6b7280}
+.kg26-box input{width:100%;border:1px solid #d1d5db;border-radius:10px;padding:10px;font-size:15px;letter-spacing:2px;text-align:center;box-sizing:border-box;background:#fff;color:#111827}
+.kg26-box .er{color:#dc2626;font-size:12px;min-height:16px;margin:6px 0}
+.kg26-box .go{width:100%;border:0;border-radius:10px;padding:10px;background:#f97316;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
+.kg26-box .sk{display:block;margin:8px auto 0;border:0;background:none;color:#6b7280;font-size:11px;cursor:pointer}
+.kg-tr{margin-top:4px;padding-top:4px;border-top:1px dashed rgba(107,114,128,.4);font-size:12px;opacity:.9}
+.kg-old{color:#9ca3af;font-weight:600;margin-right:5px;font-size:.85em}
+.kg-pct{display:inline-block;background:#ef4444;color:#fff;font-size:9px;font-weight:800;padding:1px 5px;border-radius:6px;margin-left:4px;vertical-align:middle}
+#kg26-note{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:10090;background:#111827;color:#fff;font:700 13px system-ui,sans-serif;padding:10px 16px;border-radius:999px;display:none;max-width:90vw;text-align:center}
+</style>
+<script id="kg26-js">
+(function(){
+ var SITE=document.documentElement.getAttribute('data-kg-site')||'main';
+ var $=function(i){return document.getElementById(i);};
+ var sbc=function(){return window.sb;};
+ var T=function(k,r,e){var l=(typeof currentLang!=='undefined')?currentLang:'kk';return l==='ru'?r:l==='en'?e:k;};
+ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+ function me(){try{return (typeof currentUser!=='undefined'&&currentUser)||null;}catch(e){return null;}}
+ function uid(){var u=me();return u?(u.authId||u.salt||''):'';}
+ function isSup(){try{return typeof isSupportMe==='function'&&isSupportMe();}catch(e){return false;}}
+ function note(m){var n=$('kg26-note');if(!n){n=document.createElement('div');n.id='kg26-note';document.body.appendChild(n);}n.textContent=m;n.style.display='block';clearTimeout(n._h);n._h=setTimeout(function(){n.style.display='none';},2800);}
+
+ /* ---------- 1. сатушы рұқсаты (базадан) ---------- */
+ var lastUid='';
+ async function loadOk(){var c=sbc(),u=uid();if(!c||!u)return;
+  try{var r=await c.rpc('my_seller_ok');if(!r.error&&typeof r.data==='boolean')window.kgSellerOk=r.data;}catch(e){}}
+
+ /* ---------- 2. сатып алушыдан ЖСН сұрау ---------- */
+ function iinOk(s){
+  if(!/^\d{12}$/.test(s))return false;var d=s.split('').map(Number),mo=d[2]*10+d[3];
+  if(mo<1||mo>12||d[6]<1||d[6]>6)return false;
+  var sum=0,i;for(i=0;i<11;i++)sum+=d[i]*(i+1);var c=sum%11;
+  if(c===10){var w=[3,4,5,6,7,8,9,10,11,1,2];sum=0;for(i=0;i<11;i++)sum+=d[i]*w[i];c=sum%11;if(c===10)return false;}
+  return c===d[11];
+ }
+ var iinFor='',iinBusy=false;
+ async function checkIin(){
+  var u=me(),id=uid(),c=sbc();
+  if(SITE!=='main'||!u||!id||!c||isSup()||iinBusy||iinFor===id)return;
+  if(/сатушы|seller|курьер|courier/i.test(String(u.role||'')))return;
+  try{if(sessionStorage.getItem('kg26_iin_skip')===id)return;}catch(e){}
+  iinBusy=true;
+  try{var r=await c.from('user_iin').select('user_id').eq('user_id',id).maybeSingle();
+   if(!r.error){iinFor=id;if(!r.data)showIin(id);}}
+  catch(e){}finally{iinBusy=false;}
+ }
+ function showIin(id){
+  if($('kg26-iin'))return;
+  var o=document.createElement('div');o.id='kg26-iin';o.className='kg26-ov';
+  o.innerHTML='<div class="kg26-box"><h3>'+esc(T('ЖСН енгізіңіз','Введите ИИН','Enter your IIN'))+'</h3><p>'+esc(T('12 санды ЖСН. Оны тек қолдау қызметі көреді.','12-значный ИИН. Его видит только служба поддержки.','12-digit IIN. Only the support team can see it.'))+'</p><input id="kg26-in" inputmode="numeric" maxlength="12" autocomplete="off"><div class="er" id="kg26-er"></div><button type="button" class="go" id="kg26-go">'+esc(T('Жіберу','Отправить','Submit'))+'</button><button type="button" class="sk" id="kg26-sk">'+esc(T('Кейінірек','Позже','Later'))+'</button></div>';
+  document.body.appendChild(o);
+  $('kg26-sk').onclick=function(){try{sessionStorage.setItem('kg26_iin_skip',id);}catch(e){}o.remove();};
+  $('kg26-go').onclick=async function(){
+   var v=$('kg26-in').value.trim(),er=$('kg26-er');er.textContent='';
+   if(!iinOk(v)){er.textContent=T('ЖСН қате жазылған','ИИН указан неверно','Invalid IIN');return;}
+   var bt=this;bt.disabled=true;
+   var r=await sbc().rpc('submit_buyer_iin',{p_iin:v});
+   bt.disabled=false;
+   if(r.error){er.textContent=/bad_iin/.test(r.error.message||'')?T('ЖСН қате','ИИН неверный','Invalid IIN'):T('Сақталмады, кейінірек көріңіз','Не сохранено, попробуйте позже','Not saved, try again later');return;}
+   o.remove();iinFor=id;
+   if(r.data==='seller'){note(T('ЖСН қабылданды, сіз сатушы болдыңыз','ИИН принят, вы теперь продавец','IIN accepted, you are now a seller'));setTimeout(function(){location.reload();},1500);}
+   else note(T('ЖСН қабылданды','ИИН принят','IIN accepted'));
+  };
+ }
+
+ /* ---------- 3. тілді сақтау ---------- */
+ function saveLang(){var c=sbc();if(!c||!uid())return;try{c.rpc('set_my_lang',{p_lang:currentLang}).then(function(){},function(){});}catch(e){}}
+ if(typeof setLang==='function'){var _s=setLang;window.setLang=setLang=function(){var r=_s.apply(this,arguments);try{saveLang();}catch(e){}return r;};}
+
+ /* ---------- 4. келген хабарламаларды өз тіліңізге автоаудару ---------- */
+ var det=function(t){return /[әіңғүұқөһӘІҢҒҮҰҚӨҺ]/.test(t)?'kk':/[\u0400-\u04FF]/.test(t)?'ru':'en';};
+ var cache={};
+ var dec=function(t){var a=document.createElement('textarea');a.innerHTML=t;return a.value;};
+ async function one(q,from,to){
+  var get=function(u){var c=new AbortController();setTimeout(function(){c.abort();},9000);return fetch(u,{signal:c.signal});};
+  try{var j=await(await get('https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+from+'|'+to)).json();
+   var t=j&&j.responseData&&j.responseData.translatedText;
+   if(+j.responseStatus===200&&t&&!/MYMEMORY WARNING|QUERY LENGTH|INVALID|NO QUERY/i.test(t))return dec(t);}catch(e){}
+  try{var j2=await(await get('https://lingva.ml/api/v1/'+from+'/'+to+'/'+encodeURIComponent(q))).json();if(j2&&j2.translation)return j2.translation;}catch(e){}
+  return null;
+ }
+ async function xl(text,to){
+  var from=det(text);if(from===to)return null;
+  var key=to+'|'+text;if(cache[key])return cache[key];
+  var parts=[],cur='';(text.match(/[^.!?\n]+[.!?]*\s*/g)||[text]).forEach(function(s){if((cur+s).length>380&&cur){parts.push(cur);cur='';}cur+=s;});
+  if(cur)parts.push(cur);
+  var out=[];for(var i=0;i<parts.length;i++){var t=await one(parts[i].trim(),from,to);if(t==null)return null;out.push(t);}
+  return cache[key]=out.join(' ').replace(/\s+/g,' ').trim();
+ }
+ async function addTr(host,text,before){
+  var to=currentLang;if(det(text)===to)return;
+  var r=await xl(text,to);if(!r||!host.isConnected||host.querySelector('.kg-tr'))return;
+  var d=document.createElement('div');d.className='kg-tr';d.textContent='🌐 '+r;
+  if(before&&before.parentNode===host)host.insertBefore(d,before);else host.appendChild(d);
+ }
+ function procMsgs(){
+  if(isSup())return;
+  document.querySelectorAll('#dm-list .dm-msg').forEach(function(b){
+   if(b.dataset.kgtr)return;var st=b.getAttribute('style')||'';if(st.indexOf('background:#fff')<0)return;
+   if(b.querySelector('.tr-wrap'))return;b.dataset.kgtr='1';
+   var c=b.cloneNode(true);c.querySelectorAll('.tr-wrap,.kg-tr,img,.vp').forEach(function(x){x.remove();});
+   if(c.lastElementChild)c.lastElementChild.remove();
+   var t=c.textContent.trim();if(t.length<2)return;
+   addTr(b,t,b.lastElementChild);
+  });
+  document.querySelectorAll('#feed-list>div').forEach(function(d){
+   var p=d.querySelector('p.break-words');if(!p||p.dataset.kgtr)return;p.dataset.kgtr='1';
+   var t=p.textContent.trim();if(t.length<2)return;
+   addTr(d,t,null);
+  });
+ }
+
+ /* ---------- 5. жеңілдік бағасы (үсті сызылады) ---------- */
+ var disc={},discT=0;
+ async function loadDisc(){
+  var c=sbc();if(!c)return;
+  try{var r=await c.from('products').select('id,old_price_kzt,discount_pct,discount_left').not('old_price_kzt','is',null);
+   if(r.error)return;var m={};(r.data||[]).forEach(function(x){m[x.id]=x;});disc=m;patch();}catch(e){}
+ }
+ function oldTxt(d){try{return fmt(Number(d.old_price_kzt)/RATES.KZT);}catch(e){return Math.round(d.old_price_kzt).toLocaleString('ru')+' ₸';}}
+ function patch(){
+  if(!Object.keys(disc).length)return;
+  document.querySelectorAll('.product-card').forEach(function(card){
+   var m=(card.getAttribute('onclick')||'').match(/openProductDetail\((\d+)\)/);if(!m)return;
+   var d=disc[m[1]],sp=card.querySelector('span.font-black');if(!d||!sp)return;
+   var key=(typeof currency!=='undefined'?currency:'')+d.old_price_kzt;if(sp.dataset.kgd===key)return;sp.dataset.kgd=key;
+   card.querySelectorAll('.kg-old,.kg-pct').forEach(function(x){x.remove();});
+   var o=document.createElement('s');o.className='kg-old';o.textContent=oldTxt(d);sp.parentNode.insertBefore(o,sp);
+   var g=document.createElement('span');g.className='kg-pct';g.textContent='-'+d.discount_pct+'%';sp.after(g);
+  });
+  var dp=$('detail-product-price'),cp=null;try{cp=currentSelectedProduct;}catch(e){}
+  if(dp&&cp&&disc[cp.id]){
+   var d2=disc[cp.id],k2=(typeof currency!=='undefined'?currency:'')+d2.old_price_kzt+'|'+dp.textContent;
+   if(dp.dataset.kgd!==k2){dp.dataset.kgd=k2;
+    var ex=$('kg-old-price');if(ex)ex.remove();
+    var s=document.createElement('s');s.id='kg-old-price';s.className='kg-old';s.style.fontSize='16px';s.textContent=oldTxt(d2)+'  -'+d2.discount_pct+'%'+(d2.discount_left!=null?'  ('+d2.discount_left+' '+T('дана қалды','шт. осталось','left')+')':'');
+    dp.parentNode.insertBefore(s,dp);}
+  }
+ }
+ try{var _op=window.__onProducts;window.__onProducts=function(){try{if(_op)_op.apply(this,arguments);}finally{loadDisc();}};}catch(e){}
+
+ var obT=0;
+ new MutationObserver(function(){clearTimeout(obT);obT=setTimeout(function(){try{procMsgs();patch();}catch(e){}},250);}).observe(document.body,{childList:true,subtree:true});
+ setInterval(function(){
+  var id=uid();
+  if(id&&id!==lastUid){lastUid=id;window.kgSellerOk=undefined;loadOk();saveLang();iinFor='';}
+  if(!id)lastUid='';
+  checkIin();
+  if(Date.now()-discT>60000){discT=Date.now();loadDisc();}
+ },1500);
 })();
 </script>
 
