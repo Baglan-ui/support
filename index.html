@@ -62,6 +62,10 @@ tr.dl td{background:rgba(220,38,38,.06)}
 .who{display:flex;align-items:center;gap:10px;min-width:190px}.who b{display:block}.who span{color:var(--mu);font-size:12px}
 .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#fde68a,#fdba74);color:#7c2d12;display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover}
 .av.big{width:64px;height:64px;font-size:24px}
+.av.sup{background:#000;color:#fff}
+.av.edit{cursor:pointer;position:relative;transition:box-shadow .15s}.av.edit:hover{box-shadow:0 0 0 3px rgba(249,115,22,.45)}
+.av.edit.lg{width:52px;height:52px;font-size:20px}
+.tools .pq{flex:1;min-width:180px;max-width:420px}
 .chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;background:var(--bg);border:1px solid var(--bd);margin:1px 2px 1px 0;white-space:nowrap}
 .chip.ok{background:#dcfce7;color:#166534;border-color:#bbf7d0}.chip.no{background:#fee2e2;color:#991b1b;border-color:#fecaca}.chip.bl{background:#dbeafe;color:#1e40af;border-color:#bfdbfe}.chip.wa{background:#fef3c7;color:#92400e;border-color:#fde68a}
 button.chip{cursor:pointer}button.chip:hover{border-color:var(--pri)}
@@ -118,8 +122,7 @@ button.chip{cursor:pointer}button.chip:hover{border-color:var(--pri)}
 
 <div id="login">
  <form id="lf">
-  <div class="logo" id="lg"></div>
-  <h2>Kazakh Global</h2><p>Админ панелге кіру (тек қолдау қызметі)</p>
+  <h2>Kazakh Global қолдау қызметіне кіру</h2><p>Тек қолдау қызметкерлері үшін</p>
   <input id="le" type="email" placeholder="Email" autocomplete="username" required>
   <input id="lp" type="password" placeholder="Құпиясөз" autocomplete="current-password" required>
   <div id="lerr"></div>
@@ -161,7 +164,24 @@ var STAFF_UID='969951b5-4c66-415b-92a7-4d123b802e69';
 var sb=supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
 
 /* Сайттың өз баннерлері (OTANIC_GLOBAL_.html ішінен алынған: 4 маусым + 12 мереке) */
-var BN=/*BN*/[];
+var BN=[
+{id:'winter',name:'Қыс',bg:'linear-gradient(135deg,#1e3a8a,#38bdf8)',big:'❄️',title:'Қысқы жеңілдіктер',sub:'Жылы киім мен үйге қажеттінің бәрі осында'},
+{id:'spring',name:'Көктем',bg:'linear-gradient(135deg,#15803d,#a3e635)',big:'🌸',title:'Көктем келді',sub:'Жаңа маусым — жаңа таңдау'},
+{id:'summer',name:'Жаз',bg:'linear-gradient(135deg,#f59e0b,#ef4444)',big:'☀️',title:'Жазғы сатылым',sub:'Жаздың ыстығындай қызу жеңілдіктер'},
+{id:'autumn',name:'Күз',bg:'linear-gradient(135deg,#92400e,#f59e0b)',big:'🍂',title:'Күзгі таңдау',sub:'Мектепке де, жылуға да қажеттілер'},
+{id:'newyear',name:'Жаңа жыл',h:1,bg:'linear-gradient(135deg,#7f1d1d,#16a34a)',big:'🎄',ship:'20 желтоқсан – 2 қаңтар',title:'Жаңа жыл құтты болсын!',sub:'Сыйлықтар мен ерекше ұсыныстар'},
+{id:'march8',name:'8 наурыз',h:1,bg:'linear-gradient(135deg,#be185d,#f9a8d4)',big:'💐',ship:'4–8 наурыз',title:'Халықаралық әйелдер күні',sub:'Аналарға, әпкелерге арналған сыйлықтар'},
+{id:'nauryz',name:'Наурыз',h:1,bg:'linear-gradient(135deg,#0e7490,#84cc16)',big:'🌷',ship:'14–23 наурыз',title:'Наурыз мейрамы құтты болсын!',sub:'Жаңа жылдың жаңа бастамалары'},
+{id:'unity',name:'Бірлік күні',h:1,bg:'linear-gradient(135deg,#0369a1,#fbbf24)',big:'🤝',ship:'27 сәуір – 1 мамыр',title:'Қазақстан халқының бірлігі күні',sub:'Бірлік бар жерде — тірлік бар'},
+{id:'defender',name:'Қорғаушылар күні',h:1,bg:'linear-gradient(135deg,#1e3a5f,#64748b)',big:'🛡️',ship:'4–7 мамыр',title:'Отан қорғаушылар күні',sub:'Азаматтарымызға құрмет пен сыйлықтар'},
+{id:'victory',name:'Жеңіс күні',h:1,bg:'linear-gradient(135deg,#7c2d12,#f97316)',big:'🕊️',ship:'8–9 мамыр',title:'Жеңіс күні құтты болсын!',sub:'Ұрпақ ризалығы ешқашан ұмытылмайды'},
+{id:'capital',name:'Астана күні',h:1,bg:'linear-gradient(135deg,#0f766e,#38bdf8)',big:'🏙️',ship:'3–6 шілде',title:'Астана күні құтты болсын!',sub:'Елорда мерекесіне арнайы ұсыныстар'},
+{id:'constitution',name:'Конституция күні',h:1,bg:'linear-gradient(135deg,#1d4ed8,#818cf8)',big:'📜',ship:'27–30 тамыз',title:'Конституция күні',sub:'Ел заңы — ел тұтқасы'},
+{id:'republic',name:'Республика күні',h:1,bg:'linear-gradient(135deg,#0c4a6e,#0ea5e9)',big:'🏛️',ship:'22–25 қазан',title:'Республика күні құтты болсын!',sub:'Мерекелік жеңілдіктер басталды'},
+{id:'independence',name:'Тәуелсіздік күні',h:1,bg:'linear-gradient(135deg,#0284c7,#fde047)',big:'🦅',ship:'13–16 желтоқсан',title:'Тәуелсіздік күні құтты болсын!',sub:'Еркін ел — бақытты ел'},
+{id:'ramazan',name:'Рамазан айт',h:1,bg:'linear-gradient(135deg,#064e3b,#10b981)',big:'🌙',ship:'Айт күндері',title:'Рамазан айт құтты болсын!',sub:'Қабыл болсын, ниеттеріңіз оң болсын'},
+{id:'kurban',name:'Құрбан айт',h:1,bg:'linear-gradient(135deg,#065f46,#d97706)',big:'🐑',ship:'Айт күндері',title:'Құрбан айт құтты болсын!',sub:'Ақ дастарқан, береке мен бірлік тілейміз'}
+];
 
 var $=function(s,r){return (r||document).querySelector(s);};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
@@ -171,9 +191,9 @@ var low=function(x){return String(x==null?'':x).toLowerCase();};
 var mmss=function(n){return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 
-var P={home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',store:'<path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',card:'<rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/>',ban:'<circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/>',box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',tag:'<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>',cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/>',star:'<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',gift:'<path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',layers:'<path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/>',log:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/>',cog:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',ref:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',flag:'<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>'};
+var P={phones:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',store:'<path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',card:'<rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/>',ban:'<circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/>',box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',tag:'<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>',cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/>',star:'<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',gift:'<path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',layers:'<path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/>',log:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/>',cog:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',ref:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',flag:'<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>'};
 function ic(n,s){return '<svg viewBox="0 0 24 24" width="'+(s||18)+'" height="'+(s||18)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>';}
-['lg','lg2'].forEach(function(i){$('#'+i).innerHTML=ic('flag',20);});
+$('#lg2').innerHTML=ic('flag',20);
 $('#ith').innerHTML=ic('moon');$('#burger').innerHTML=ic('menu');$('#isr').innerHTML=ic('search',16);$('#ibell').innerHTML=ic('bell')+'<span class="dot hide" id="bdot">0</span>';$('#iref').innerHTML=ic('ref');$('#iout').innerHTML=ic('out');$('#icl').innerHTML=ic('x');
 
 var ROLE={seller:'Сатушы',buyer:'Сатып алушы',courier:'Курьер'};
@@ -220,6 +240,18 @@ function uname(id){var u=S.umap[id];if(!u)return String(id||'').slice(0,8);var p
 function avatar(u,big){var p=u.profile||{},nm=fullName(u)||p.nickname||u.email||'?';return '<div class="av'+(big?' big':'')+'">'+(p.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc(nm[0].toUpperCase()))+'</div>';}
 function more(total,shown){return total>shown?'<div style="text-align:center;margin:14px"><button class="btn" data-act="more">Тағы көрсету ('+(total-shown)+')</button></div>':'';}
 function qv(){return low($('#q').value).trim();}
+var qt2;
+function pqBox(ph){return '<input id="pq" class="pq" placeholder="'+esc(ph)+'" value="'+esc($('#q').value)+'" autocomplete="off">';}
+function bindPq(fn){var i=$('#pq');if(!i)return;i.oninput=function(){$('#q').value=i.value;clearTimeout(qt2);qt2=setTimeout(function(){fn();var j=$('#pq');if(j){j.focus();var l=j.value.length;try{j.setSelectionRange(l,l);}catch(e){}}},250);};}
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function toSquare(file,sz){return new Promise(function(res,rej){var u=URL.createObjectURL(file),i=new Image();i.onload=function(){var c=document.createElement('canvas');c.width=c.height=sz;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,sz,sz);var r=i.width/i.height,cover=r>.85&&r<1.18,k=cover?Math.max(sz/i.width,sz/i.height):Math.min(sz/i.width,sz/i.height),w=i.width*k,h=i.height*k;x.drawImage(i,(sz-w)/2,(sz-h)/2,w,h);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej(new Error('Сурет өңделмеді'));},'image/jpeg',.88);};i.onerror=function(){rej(new Error('Сурет оқылмады. Тек сурет таңдаңыз (JPG, PNG, WebP).'));};i.src=u;});}
+function blobData(b){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result);};r.readAsDataURL(b);});}
+async function putPhoto(file){
+ if(!file||!/^image\//.test(file.type))throw new Error('Тек сурет таңдаңыз (JPG, PNG, WebP). PDF немесе сілтеме емес.');
+ var blob=await toSquare(file,256);
+ try{var path=S.me.id+'/partner-'+Date.now()+'.jpg';var up=await sb.storage.from('product-images').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;return sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;}
+ catch(e){return blobData(blob);}
+}
 function rpc(n,a){return sb.rpc(n,a).then(function(r){if(r.error)throw r.error;return r.data;});}
 async function loadUsers(force){if(S.loaded&&!force)return;S.users=await rpc('admin_list_users',{q:''})||[];S.umap={};S.users.forEach(function(u){S.umap[u.id]=u;});S.loaded=true;}
 async function loadProds(force){if(S.prods&&!force)return;var r=await sb.from('products').select('id,name_kk,price_kzt,old_price_kzt,discount_pct,discount_left,seller_name,seller_id,stock,category,created_at').order('id',{ascending:false}).limit(5000);if(r.error)throw r.error;S.prods=r.data||[];}
@@ -245,16 +277,30 @@ function paintNav(){
  var d=$('#bdot');d.textContent=S.unread;d.classList.toggle('hide',!S.unread);
  document.title=(S.unread?'('+S.unread+') ':'')+'Kazakh Global · Админ панель';
 }
+function supAv(big){return '<div class="av sup'+(big?' big':'')+'">'+ic('phones',big?30:18)+'</div>';}
 function paintMe(){
- var a=S.myAv,nm=(S.me&&S.me.email||'?');
- $('#sav').innerHTML='<div class="av">'+(a?'<img src="'+esc(a)+'" alt="">':esc(nm[0].toUpperCase()))+'</div>';
- $('#me').textContent=nm;
+ $('#sav').innerHTML=supAv();
+ $('#me').textContent=(S.me&&S.me.email)||'—';
 }
-var SEARCHABLE={users:1,sellers:1,products:1,disc:1,orders:1,reviews:1,dm:1,world:1,log:1,verif:1,tariffpay:1,promos:1,urgent:1,bans:1};
+/* Қолдау аккаунтының аватары тұрақты: қара фон + құлаққап. Профильге бір рет жазылады. */
+async function ensureSupportAvatar(){
+ try{
+  if(S.myAv&&S.myAv.indexOf('support-avatar')>=0)return;
+  var c=document.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,256,256);
+  x.translate(128,128);x.scale(7,7);x.translate(-12,-12);x.strokeStyle='#fff';x.lineWidth=1.8;x.lineCap='round';x.lineJoin='round';
+  x.stroke(new Path2D('M3 18v-6a9 9 0 0 1 18 0v6'));x.stroke(new Path2D('M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z'));
+  var blob=await new Promise(function(res){c.toBlob(res,'image/png');});
+  var path=S.me.id+'/support-avatar-'+Date.now()+'.png';
+  var up=await sb.storage.from('product-images').upload(path,blob,{contentType:'image/png'});if(up.error)throw up.error;
+  var url=sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+  await rpc('set_my_avatar',{p_url:url});S.myAv=url;
+ }catch(e){console.warn('support avatar',e);}
+}
+var SEARCHABLE={users:1,sellers:1,products:1,disc:1,orders:1,reviews:1,log:1,verif:1,tariffpay:1,promos:1,bans:1};
 A.go=function(id){S.tab=id;S.sel=null;S.dsel=null;S.dmFilter=null;S.fSt='';S.fDel='';S.lim=100;S.pick={};$('#q').value='';$('#side').classList.remove('on');$('#shade').classList.remove('on');paintNav();render();};
 A.menu=function(){$('#side').classList.toggle('on');$('#shade').classList.toggle('on');};
 A.more=function(){S.lim+=100;render();};
-A.refresh=function(){S.loaded=false;S.prods=null;S.archOk=false;render();refreshPending();toast('Жаңартылды');};
+A.refresh=function(){S.loaded=false;S.prods=null;S.archOk=false;S.wAll=null;S.ordLite=null;render();refreshPending();toast('Жаңартылды');};
 A.theme=function(){var d=document.body.classList.toggle('dark');store('kg_dark',d?'1':'0');};
 A.logout=async function(){try{await sb.auth.signOut();}catch(e){}location.reload();};
 A.closeDrawer=function(){$('#drawer').classList.remove('on');};
@@ -278,15 +324,42 @@ function msgHTML(m){
 function bubble(m,mine,label){return '<div class="m'+(mine?' r':'')+(isDel(m)?' del':'')+'"><small>'+esc(label)+' · '+fmt(m.created_at)+(mine&&m.read_at?' · оқылды':'')+'</small>'+msgHTML(m)+'</div>';}
 
 /* ---------- Шолу ---------- */
+function dayStart(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+async function loadOrdLite(){
+ if(S.ordLite)return S.ordLite;
+ var r=await sb.from('order_items').select('id,order_id,buyer_id,price_usd,status,ship_status,orders(created_at)').order('id',{ascending:false}).limit(5000);
+ if(r.error)throw r.error;S.ordLite=r.data||[];return S.ordLite;
+}
+function analytics(users,items){
+ var D=864e5,t0=dayStart(new Date()).getTime();
+ var inr=function(x,a,b){x=x?new Date(x).getTime():NaN;return x>=a&&x<b;};
+ var calc=function(a,b){
+  var its=items.filter(function(o){return o.status!=='rejected'&&inr((o.orders||{}).created_at,a,b);});
+  var sum=its.reduce(function(t,o){return t+Number(o.price_usd||0)*S.rate;},0),buy={};its.forEach(function(o){buy[o.buyer_id]=1;});
+  return {reg:users.filter(function(u){return inr(u.created_at,a,b);}).length,vis:users.filter(function(u){return inr(u.last_sign_in_at,a,b);}).length,ord:its.length,buyers:Object.keys(buy).length,sum:sum,avg:its.length?sum/its.length:0,dlv:its.filter(function(o){return o.ship_status==='delivered';}).length};
+ };
+ var P=[['Бүгін',t0,t0+D],['Кеше',t0-D,t0],['7 күн',t0-6*D,t0+D],['30 күн',t0-29*D,t0+D],['Барлығы',0,Infinity]];
+ var days=[];for(var i=0;i<14;i++){var a=t0-i*D;days.push([new Date(a),calc(a,a+D)]);}
+ return {per:P.map(function(p){return [p[0],calc(p[1],p[2])];}),days:days};
+}
+function analyticsHTML(an){
+ var M=[['Жаңа тіркелгендер','reg'],['Сайтқа кірген адам','vis'],['Тапсырыс берген адам','buyers'],['Тапсырыс саны','ord'],['Жеткізілген тапсырыс','dlv'],['Оборот','sum',1],['Орташа чек','avg',1]];
+ var n=function(x,k){return k?kzt(x):x;};
+ var h='<div class="card"><h3>Сайт аналитикасы · оборот</h3><div class="tbl" style="box-shadow:none"><table><tr><th>Көрсеткіш</th>'+an.per.map(function(p){return '<th>'+p[0]+'</th>';}).join('')+'</tr>'+M.map(function(m){return '<tr><td><b>'+m[0]+'</b></td>'+an.per.map(function(p){return '<td>'+(m[2]?'<b>'+n(p[1][m[1]],1)+'</b>':n(p[1][m[1]]))+'</td>';}).join('')+'</tr>';}).join('')+'</table></div>';
+ var mx=Math.max.apply(null,an.days.map(function(d){return d[1].sum;}).concat([1]));
+ h+='<h3 style="margin:18px 0 10px">Соңғы 14 күн</h3><div class="tbl" style="box-shadow:none"><table><tr><th>Күні</th><th>Тіркелді</th><th>Кірді</th><th>Тапсырыс</th><th>Оборот</th><th style="width:30%"></th></tr>'+an.days.map(function(d){var x=d[1],pc=Math.round(x.sum*100/mx);return '<tr><td>'+d[0].toLocaleDateString('kk-KZ',{day:'2-digit',month:'2-digit',weekday:'short'})+'</td><td>'+x.reg+'</td><td>'+x.vis+'</td><td>'+x.ord+'</td><td><b>'+kzt(x.sum)+'</b></td><td><div class="bar" style="margin:0"><div><i style="width:'+pc+'%"></i></div></div></td></tr>';}).join('')+'</table></div>';
+ return h+'<p class="sum" style="margin:10px 0 0">«Кірген адам» — соңғы кіру уақыты бойынша есептеледі, сондықтан өткен күндерде нақты саннан аздау көрінуі мүмкін. Оборот: бас тартылмаған тапсырыстар, 1$ = '+S.rate+' ₸.</p></div>';
+}
 V.home=async function(q,v){
  var s=await rpc('admin_stats')||{};
+ try{await loadUsers();}catch(e){}
  var card=function(t,val,sub,go,hot){return '<div class="stat'+(hot?' hot':'')+'" data-act="go" data-id="'+go+'"><span>'+t+'</span><b>'+(val==null?0:val)+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>';};
  var h='<div class="stats">'+card('Шұғыл хабарламалар',S.unread,'оқылмаған','urgent',S.unread>0)+card('Күтіп тұрған төлем',S.pend.tp,'тариф','tariffpay',S.pend.tp>0)+card('Күтіп тұрған тексеру',S.pend.vr,'сатушы құжаты','verif',S.pend.vr>0)+card('Қолданушылар',s.users,'бүгін +'+(s.today||0)+' · 7 күнде +'+(s.new7||0),'users')+card('Сатушылар',s.sellers,'','sellers')+card('Сатып алушылар',s.buyers,'','users')+card('Курьерлер',s.couriers,'','users')+card('Өнімдер',s.products,'жеңілдікте: '+(s.disc||0),'products')+card('Тапсырыстар',s.orders,'','orders')+card('Жеке хаттар',s.dms,'','dm')+card('Әлемдік чат',s.chat,'','world')+card('Бұғатталған',s.banned,'','bans')+'</div>';
- var langs=s.langs||{},tot=0;Object.keys(langs).forEach(function(k){tot+=Number(langs[k]);});
- var roles=[['Сатушы',s.sellers],['Сатып алушы',s.buyers],['Курьер',s.couriers]],rt=roles.reduce(function(a,r){return a+Number(r[1]||0);},0);
- var bars=function(arr,t){return arr.map(function(r){var pc=t?Math.round(r[1]*100/t):0;return '<div class="bar"><span>'+r[0]+'</span><div><i style="width:'+pc+'%"></i></div><em>'+r[1]+' · '+pc+'%</em></div>';}).join('');};
- var lb=['kk','ru','en','?'].filter(function(k){return Number(langs[k]||0)||k!=='?';}).map(function(k){return [k==='?'?'белгісіз':k.toUpperCase(),Number(langs[k]||0)];});
- h+='<div class="grid2"><div class="card"><h3>Тілдер бойынша</h3>'+bars(lb,tot)+'</div><div class="card"><h3>Рөлдер бойынша</h3>'+bars(roles.map(function(r){return [r[0],Number(r[1]||0)];}),rt)+'</div></div>';
+ var cid='auto';try{var cur=await getKey('banner');if(Array.isArray(cur)&&cur[0]&&cur[0].season)cid=cur[0].season;}catch(e){}
+ var eff=function(id){return id==='auto'?bnById(autoBn()):bnById(id);};
+ var cb=eff(cid),pend=S.bnSel&&S.bnSel!==cid?eff(S.bnSel):null;
+ h+='<div class="grid2"><div class="card"><div class="bnl">Қазір сайтта тұрған баннер'+(cid==='auto'?' (авто)':'')+'</div>'+(cb?bnPrev(cb):'<div class="msg">Белгісіз</div>')+'</div><div class="card"><div class="bnl">'+(pend?'Қойылғалы тұрған баннер':'Баннерді ауыстыру')+'</div>'+(pend?bnPrev(pend):'<div class="msg" style="padding:30px 10px">Жаңа баннер таңдалмаған</div>')+'<div class="acts" style="margin-top:12px"><button class="btn pri" data-act="go" data-id="banner">'+(pend?'Растауға өту':'Баннер таңдау')+'</button></div></div></div>';
+ try{var items=await loadOrdLite();h+=analyticsHTML(analytics(S.users,items));}catch(e){h+='<div class="card"><h3>Сайт аналитикасы · оборот</h3>'+errBox(e)+'</div>';}
  h+='<div class="card"><h3>Соңғы тіркелгендер</h3>'+((s.recent||[]).map(function(u){return '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bd)"><b>'+esc(u.email)+'</b><span style="color:var(--mu)">'+fmt(u.created_at)+'</span></div>';}).join('')||'<div class="msg">Жоқ</div>')+'</div>';
  v.innerHTML=h;
 };
@@ -304,7 +377,7 @@ function drawUrgent(q,v){
  var keys=Object.keys(th).filter(function(k){if(!q)return true;return low(uname(k)).indexOf(q)>=0||low((S.umap[k]||{}).email).indexOf(q)>=0||th[k].m.some(function(m){return low(m.body).indexOf(q)>=0;});}).sort(function(a,b){if(!!th[b].un!==!!th[a].un)return th[b].un?1:-1;return new Date(th[b].m[0].created_at)-new Date(th[a].m[0].created_at);});
  S.unread=Object.keys(th).reduce(function(a,k){return a+th[k].un;},0);paintNav();
  if(!S.dsel||!th[S.dsel])S.dsel=keys[0]||null;
- var h='<p class="sum">Қолдау аккаунтына жазған адамдар: '+keys.length+' · оқылмаған хабарлама: '+S.unread+'</p><div class="two"><div class="lst">';
+ var h='<div class="tools">'+pqBox('Адам аты бойынша іздеу…')+'<span class="sum" style="margin:0">Жазған адамдар: '+keys.length+' · оқылмаған: '+S.unread+'</span></div><div class="two"><div class="lst">';
  if(!keys.length)h+='<div class="msg" style="cursor:default">Әзірге хабарлама жоқ</div>';
  keys.forEach(function(k){var t=th[k],last=t.m[0],u=S.umap[k];var lt=isDel(last)?'(өшірілген)':(pb(last.body).v?'дауыстық хабарлама':(last.body||'(сурет)'));
   h+='<div data-act="urgSel" data-id="'+k+'" class="'+(k===S.dsel?'sel':'')+'">'+(u?avatar(u):'<div class="av">?</div>')+'<div class="t"><b>'+esc(uname(k))+'</b><small>'+esc(String(lt).slice(0,60))+'</small><small>'+fmt(last.created_at)+'</small></div>'+(t.un?'<span class="un">'+t.un+'</span>':'')+'</div>';});
@@ -313,6 +386,7 @@ function drawUrgent(q,v){
  else h+='<div class="msg">Әңгіме таңдаңыз</div>';
  h+='</div>'+(S.dsel?'<div class="cmp"><textarea id="rp" rows="2" maxlength="500" placeholder="Жауап жазыңыз… (Ctrl+Enter — жіберу)"></textarea><button class="btn pri" data-act="reply" data-id="'+S.dsel+'">Жіберу</button></div>':'')+'</div></div>';
  v.innerHTML=h;var t=$('#thr');if(t)t.scrollTop=t.scrollHeight;
+ bindPq(function(){drawUrgent(qv(),$('#view'));});
  var rp=$('#rp');if(rp)rp.onkeydown=function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();A.reply(S.dsel);}};
  if(S.dsel&&th[S.dsel].un){var other=S.dsel;sb.rpc('mark_dm_read',{other:other}).then(function(r){if(r.error)return;var now=new Date().toISOString();S.urg.forEach(function(m){if(m.sender_id===other&&m.recipient_id===me&&!m.read_at)m.read_at=now;});refreshPending();});}
 }
@@ -639,14 +713,28 @@ A.delTar=async function(id){
 /* ---------- Серіктестер (site_content.partners) ---------- */
 V.partners=async function(q,v){
  var list=await getKey('partners');list=Array.isArray(list)?list:[];S.parList=list;
- var h='<div class="card"><h3>Жаңа серіктес</h3><div class="fld"><div><label>Атауы</label><input id="pn1"></div><div style="flex:1;min-width:220px"><label>Логотип сілтемесі (https://…)</label><input id="pl1" style="width:100%"></div><div style="flex:1;min-width:220px"><label>Ақпарат</label><input id="pf1" style="width:100%"></div><button class="btn pri" data-act="addPar">Қосу</button></div></div>';
- h+='<p class="sum">Серіктес: '+list.length+'</p><div class="tbl"><table><tr><th>Логотип</th><th>Атауы</th><th>Ақпарат</th><th></th></tr>'+list.map(function(p){return '<tr><td>'+(/^(https:|data:image)/.test(p.logo||'')?'<img src="'+esc(p.logo)+'" alt="" style="height:36px;border-radius:6px">':'—')+'</td><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.info||'')+'</td><td><button class="btn sm red" data-act="delPar" data-id="'+esc(p.id)+'">Өшіру</button></td></tr>';}).join('')+'</table></div>'+(list.length?'':'<div class="msg">Серіктес жоқ</div>');
+ var okLogo=function(l){return /^(https:|data:image)/.test(l||'');};
+ var av=function(p){var l=okLogo(p.logo);return '<div class="av edit lg" data-act="parPhoto" data-id="'+esc(p.id)+'" title="Басып суретті өзгерту">'+(l?'<img src="'+esc(p.logo)+'" alt="">':esc((p.name||'?')[0].toUpperCase()))+'</div>';};
+ var h='<div class="card"><h3>Жаңа серіктес</h3><div class="fld"><div id="pprev"><div class="av big">+</div></div><div><label>Атауы</label><input id="pn1"></div><div><label>Логотип суреті (JPG, PNG, WebP)</label><input id="pf0" type="file" accept="image/jpeg,image/png,image/webp,image/*"></div><div style="flex:1;min-width:220px"><label>Ақпарат</label><input id="pf1" style="width:100%"></div><button class="btn pri" data-act="addPar">Қосу</button></div><p class="sum" style="margin:10px 0 0">Сурет шаршы аватар болып кішірейтіледі. Кейін тізімдегі суретті басып, жаңасын таңдауға болады.</p></div>';
+ h+='<p class="sum">Серіктес: '+list.length+'</p><div class="tbl"><table><tr><th>Аватар</th><th>Атауы</th><th>Ақпарат</th><th></th></tr>'+list.map(function(p){return '<tr><td>'+av(p)+'</td><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.info||'')+'</td><td><button class="btn sm red" data-act="delPar" data-id="'+esc(p.id)+'">Өшіру</button></td></tr>';}).join('')+'</table></div>'+(list.length?'':'<div class="msg">Серіктес жоқ</div>');
  v.innerHTML=h;
+ $('#pf0').onchange=function(){var f=this.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Тек сурет таңдаңыз');this.value='';return;}$('#pprev').innerHTML='<div class="av big"><img src="'+URL.createObjectURL(f)+'" alt=""></div>';};
 };
 A.addPar=async function(){
  var n=($('#pn1').value||'').trim();if(!n){toast('Атауын жазыңыз');return;}
- var list=(S.parList||[]).slice();list.push({id:uid8(),name:n,logo:($('#pl1').value||'').trim(),info:($('#pf1').value||'').trim()});
+ var f=$('#pf0').files[0],logo='';
+ try{if(f)logo=await putPhoto(f);}catch(e){toast(e.message||String(e));return;}
+ var list=(S.parList||[]).slice();list.push({id:uid8(),name:n,logo:logo,info:($('#pf1').value||'').trim()});
  try{await setKey('partners',list);toast('Қосылды');render();}catch(e){toast('Қате: '+e.message);}
+};
+A.parPhoto=function(id){
+ var i=document.createElement('input');i.type='file';i.accept='image/jpeg,image/png,image/webp,image/*';
+ i.onchange=async function(){
+  var f=i.files[0];if(!f)return;
+  try{var url=await putPhoto(f);var list=(S.parList||[]).map(function(p){return p.id===id?Object.assign({},p,{logo:url}):p;});await setKey('partners',list);toast('Сурет ауыстырылды');render();}
+  catch(e){toast('Қате: '+(e.message||e));}
+ };
+ i.click();
 };
 A.delPar=async function(id){
  if(!await ask({title:'Серіктесті өшіру',text:'Серіктес тізімнен өшеді.',danger:true,ok:'Өшіру'}))return;
@@ -667,36 +755,70 @@ V.dm=async function(q,v){
 function drawDm(q,v){
  var rows=S.dmRows,th={};
  rows.forEach(function(m){var k=[m.sender_id,m.recipient_id].sort().join('|');(th[k]=th[k]||[]).push(m);});
- var delTotal=rows.filter(isDel).length,voiceTotal=rows.filter(function(m){return pb(m.body).v;}).length;
+ var delTotal=rows.filter(isDel).length;
  var keys=Object.keys(th).filter(function(k){
   if(S.fDel==='del'&&!th[k].some(isDel))return false;
-  if(S.fDel==='voice'&&!th[k].some(function(m){return pb(m.body).v;}))return false;
   if(!q)return true;return k.split('|').some(function(i){return low(uname(i)).indexOf(q)>=0||low((S.umap[i]||{}).email).indexOf(q)>=0;})||th[k].some(function(m){return low(m.body).indexOf(q)>=0;});
  }).sort(function(a,c){return new Date(th[c][0].created_at)-new Date(th[a][0].created_at);});
  if(!S.dsel||!th[S.dsel])S.dsel=keys[0]||null;
- var h='<div class="tools">'+(S.dmFilter?'<span class="chip bl">Сүзгі: '+esc(uname(S.dmFilter))+'</span><button class="btn sm" data-act="dmAll">Барлығын көрсету</button>':'')+'<select id="f-dm"><option value="">Барлық диалог</option><option value="del">Өшірілген хабарлары бар ('+delTotal+')</option><option value="voice">Дауыстық хабарлары бар ('+voiceTotal+')</option></select><span class="sum" style="margin:0">Диалог: '+keys.length+'</span></div><div class="two"><div class="lst">';
+ var h='<div class="tools">'+(S.dmFilter?'<span class="chip bl">Сүзгі: '+esc(uname(S.dmFilter))+'</span><button class="btn sm" data-act="dmAll">Барлығын көрсету</button>':'')+''+pqBox('Адам аты бойынша іздеу…')+'<button class="btn sm'+(S.fDel==='del'?' pri':'')+'" data-act="dmDel">Өшірілген хабарлары бар ('+delTotal+')</button><span class="sum" style="margin:0">Диалог: '+keys.length+'</span></div><div class="two"><div class="lst">';
  keys.forEach(function(k){var ids=k.split('|'),last=th[k][0],hasDel=th[k].some(isDel);h+='<div data-act="dmSel" data-id="'+k+'" class="'+(k===S.dsel?'sel':'')+'"><div class="t"><b>'+esc(uname(ids[0]))+' ↔ '+esc(uname(ids[1]))+'</b><small>'+esc(isDel(last)?'(өшірілген)':(pb(last.body).v?'дауыстық хабарлама':(last.body||'(сурет)')).slice(0,60))+'</small><small>'+fmt(last.created_at)+'</small></div>'+(hasDel?'<span class="chip no">өшірілген</span>':'')+'</div>';});
  h+='</div><div class="thr" id="thr">';
  if(S.dsel){var first=S.dsel.split('|')[0];th[S.dsel].slice().reverse().forEach(function(m){h+=bubble(m,m.sender_id!==first,uname(m.sender_id));});}else h+='<div class="msg">Хат жоқ</div>';
  v.innerHTML=h+'</div></div>';var t=$('#thr');if(t)t.scrollTop=t.scrollHeight;
- var f=$('#f-dm');f.value=S.fDel;f.onchange=function(){S.fDel=f.value;S.dsel=null;drawDm(qv(),$('#view'));};
+ bindPq(function(){S.dsel=null;drawDm(qv(),$('#view'));});
 }
+A.dmDel=function(){S.fDel=S.fDel==='del'?'':'del';S.dsel=null;drawDm(qv(),$('#view'));};
 A.dmAll=function(){S.dmFilter=null;S.dsel=null;render();};
 A.dmSel=function(k){S.dsel=k;drawDm(qv(),$('#view'));};
 
 /* ---------- Әлемдік чат (өшірілгендерді оқу) ---------- */
 V.world=async function(q,v){
- var r=await sb.from('chat_messages').select('id,user_id,name,role,text,created_at,deleted_at').order('created_at',{ascending:false}).limit(1000);if(r.error)throw r.error;
- var all=r.data||[],nd=all.filter(function(m){return m.deleted_at;}).length;
- var rows=all.filter(function(m){return (S.fDel!=='del'||m.deleted_at)&&(S.fDel!=='live'||!m.deleted_at)&&(!q||low(m.text).indexOf(q)>=0||low(m.name).indexOf(q)>=0);});
- var h='<div class="tools"><select id="f-w"><option value="">Барлық хабарлама</option><option value="live">Тек көрінетіндер</option><option value="del">Тек өшірілгендер ('+nd+')</option></select><span class="sum" style="margin:0">Хабарлама: '+rows.length+'</span></div><div class="thr" style="min-height:0">';
- rows.slice(0,S.lim).forEach(function(m){h+='<div class="m'+(m.deleted_at?' del':'')+'" style="max-width:100%;width:100%"><small>'+esc(m.name||uname(m.user_id))+' · '+esc(m.role||'')+' · '+fmt(m.created_at)+(m.deleted_at?' · <b style="color:var(--no)">өшірілген '+fmt(m.deleted_at)+'</b>':'')+'</small>'+esc(m.text||'')+'<div class="acts" style="margin-top:6px">'+(m.deleted_at?'':'<button class="btn sm red" data-act="delChat" data-id="'+m.id+'">Өшіру</button>')+(m.user_id?'<button class="btn sm" data-act="muteFromChat" data-id="'+m.user_id+'">Үнсіз ету (24с)</button><button class="btn sm" data-act="user" data-id="'+m.user_id+'">Профиль</button>':'')+'</div></div>';});
- v.innerHTML=h+'</div>'+more(rows.length,S.lim);
- var f=$('#f-w');f.value=S.fDel;f.onchange=function(){S.fDel=f.value;S.lim=100;render();};
+ try{await loadUsers();}catch(e){}
+ if(S.wDate===undefined)S.wDate=ymd(new Date());
+ await drawWorld(v);
+};
+var WF='id,user_id,name,role,text,created_at,deleted_at';
+async function worldData(q){
+ if(q){
+  if(!S.wAll){var r=await sb.from('chat_messages').select(WF).order('created_at',{ascending:false}).limit(5000);if(r.error)throw r.error;S.wAll=r.data||[];}
+  return S.wAll;
+ }
+ var qy=sb.from('chat_messages').select(WF);
+ if(S.wDate){var a=new Date(S.wDate+'T00:00:00'),b=new Date(a.getTime()+864e5);qy=qy.gte('created_at',a.toISOString()).lt('created_at',b.toISOString()).order('created_at',{ascending:true}).limit(2000);}
+ else qy=qy.order('created_at',{ascending:false}).limit(300);
+ var r2=await qy;if(r2.error)throw r2.error;return r2.data||[];
+}
+function wName(m){var u=S.umap[m.user_id];return [m.name,u&&fullName(u),u&&(u.profile||{}).nickname,u&&u.email].map(low).join(' ');}
+async function drawWorld(v){
+ v=v||$('#view');var q=qv(),all;
+ try{all=await worldData(q);}catch(e){v.innerHTML=errBox(e);return;}
+ var nd=all.filter(function(m){return m.deleted_at;}).length;
+ var rows=all.filter(function(m){return (S.fDel!=='del'||m.deleted_at)&&(S.fDel!=='live'||!m.deleted_at)&&(!q||wName(m).indexOf(q)>=0||low(m.text).indexOf(q)>=0);});
+ var day=!q&&S.wDate;
+ var h='<div class="card"><h3>Әлемдік чатқа жазу</h3><div class="cmp"><textarea id="wt" rows="2" maxlength="500" placeholder="Қолдау қызметі атынан жазыңыз… (Ctrl+Enter — жіберу)"></textarea><button class="btn pri" data-act="worldSend">Жіберу</button></div></div>';
+ h+='<div class="tools">'+pqBox('Адам аты бойынша іздеу…')+'<button class="btn sm" data-act="wShift" data-id="-1" title="Алдыңғы күн">‹</button><input type="date" id="wd" value="'+esc(S.wDate||'')+'"><button class="btn sm" data-act="wShift" data-id="1" title="Келесі күн">›</button><button class="btn sm" data-act="wToday">Бүгін</button><select id="f-w"><option value="">Барлық хабарлама</option><option value="live">Тек көрінетіндер</option><option value="del">Тек өшірілгендер ('+nd+')</option></select></div>';
+ h+='<p class="sum">'+(q?'Іздеу барлық күн бойынша (соңғы 5000 хабарламаның ішінен) · табылды: ':(S.wDate?'Күні: <b>'+esc(S.wDate)+'</b> · хабарлама: ':'Соңғы хабарламалар · '))+rows.length+'</p><div class="thr" style="min-height:0">';
+ var list=day?rows:rows.slice(0,S.lim);
+ list.forEach(function(m){var mine=m.user_id===S.me.id,nm=mine?'Қолдау қызметі':(m.name||uname(m.user_id));h+='<div class="m'+(m.deleted_at?' del':'')+(mine?' r':'')+'" style="max-width:100%;width:100%"><small>'+esc(nm)+' · '+esc(m.role||'')+' · '+fmt(m.created_at)+(m.deleted_at?' · <b style="color:var(--no)">өшірілген '+fmt(m.deleted_at)+'</b>':'')+'</small>'+esc(m.text||'')+'<div class="acts" style="margin-top:6px">'+(m.deleted_at?'':'<button class="btn sm red" data-act="delChat" data-id="'+m.id+'">Өшіру</button>')+(m.user_id&&!mine?'<button class="btn sm" data-act="muteFromChat" data-id="'+m.user_id+'">Үнсіз ету (24с)</button><button class="btn sm" data-act="user" data-id="'+m.user_id+'">Профиль</button>':'')+'</div></div>';});
+ if(!rows.length)h+='<div class="msg">'+(q?'Бұл есімді хабарлама табылмады':'Бұл күні хабарлама жоқ')+'</div>';
+ v.innerHTML=h+'</div>'+(day?'':more(rows.length,S.lim));
+ bindPq(function(){S.lim=100;drawWorld();});
+ var f=$('#f-w');f.value=S.fDel;f.onchange=function(){S.fDel=f.value;S.lim=100;drawWorld();};
+ var d=$('#wd');d.onchange=function(){S.wDate=d.value||'';S.lim=100;$('#q').value='';drawWorld();};
+ var wt=$('#wt');if(wt)wt.onkeydown=function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();A.worldSend();}};
+}
+A.wShift=function(n){var d=S.wDate?new Date(S.wDate+'T00:00:00'):new Date();d.setDate(d.getDate()+Number(n));S.wDate=ymd(d);$('#q').value='';drawWorld();};
+A.wToday=function(){S.wDate=ymd(new Date());$('#q').value='';drawWorld();};
+A.worldSend=async function(){
+ var i=$('#wt'),t=(i.value||'').trim();if(!t)return;i.disabled=true;
+ try{var r=await sb.from('chat_messages').insert({user_id:S.me.id,name:'Қолдау қызметі',role:'support',text:t.slice(0,500)});if(r.error)throw r.error;toast('Әлемдік чатқа жіберілді');S.wAll=null;S.wDate=ymd(new Date());$('#q').value='';}
+ catch(e){toast('Жіберілмеді: '+(e.message||e));}
+ drawWorld();
 };
 A.delChat=async function(id){
  if(!await ask({title:'Хабарламаны өшіру',text:'Хабарлама чаттан жасырылады. Мәтінін осы бөлімде оқуға болады.',danger:true,ok:'Өшіру'}))return;
- try{await rpc('admin_delete_chat',{p_id:id});toast('Өшірілді');render();}catch(e){toast('Қате: '+e.message);}
+ try{await rpc('admin_delete_chat',{p_id:id});toast('Өшірілді');S.wAll=null;drawWorld();}catch(e){toast('Қате: '+e.message);}
 };
 A.muteFromChat=async function(id){
  if(!await ask({title:'Чатта үнсіз ету',text:uname(id)+' — 24 сағатқа'}))return;
@@ -705,8 +827,10 @@ A.muteFromChat=async function(id){
 
 /* ---------- Баннер: алдын ала көру ---------- */
 function inWin(n,m1,d1,m2,d2){var a=m1*100+d1,b=m2*100+d2;return a<=b?(n>=a&&n<=b):(n>=a||n<=b);}
+function hijri(d){try{var p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'}).formatToParts(d),o={};p.forEach(function(x){o[x.type]=parseInt(x.value,10);});return o.month?{m:o.month,d:o.day}:null;}catch(e){return null;}}
 function autoBn(){
- var d=new Date(),m=d.getMonth()+1,n=m*100+d.getDate(),id;
+ var d=new Date(),m=d.getMonth()+1,n=m*100+d.getDate(),id,hj=hijri(d);
+ if(hj&&hj.m===10&&hj.d<=3)return 'ramazan';if(hj&&hj.m===12&&hj.d>=10&&hj.d<=13)return 'kurban';
  if(inWin(n,12,20,1,2))id='newyear';else if(inWin(n,3,4,3,8))id='march8';else if(inWin(n,3,14,3,23))id='nauryz';else if(inWin(n,4,27,5,1))id='unity';else if(inWin(n,5,4,5,7))id='defender';else if(inWin(n,5,8,5,9))id='victory';else if(inWin(n,7,3,7,6))id='capital';else if(inWin(n,8,27,8,30))id='constitution';else if(inWin(n,10,22,10,25))id='republic';else if(inWin(n,12,13,12,16))id='independence';
  else id=m===12||m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn';
  return id;
@@ -750,30 +874,14 @@ V.log=async function(q,v){
 
 /* ---------- Баптаулар + админ аватары ---------- */
 V.settings=async function(q,v){
- v.innerHTML='<div class="card"><h3>Админ аватары</h3><div class="fld"><div id="sav2"></div><div><label>Сурет таңдаңыз (JPG, PNG, WebP)</label><input id="avf" type="file" accept="image/*"></div><button class="btn pri" data-act="saveAv">Аватарды сақтау</button></div><p class="sum" style="margin-top:10px">Сурет шаршы етіліп кішірейтіледі, қолдау аккаунтының профиліне жазылады.</p></div>'+
+ v.innerHTML='<div class="card"><h3>Қолдау қызметінің аватары</h3><div class="fld">'+supAv(true)+'<p class="sum" style="margin:0;max-width:420px">Аватар тұрақты: қара фон және құлаққап. Оны өзгертуге болмайды.</p></div></div>'+
  '<div class="card"><h3>Қосылым</h3><table class="kv"><tr><td>Supabase</td><td>'+esc(SUPA_URL)+'</td></tr><tr><td>Аккаунт</td><td>'+esc(S.me.email)+'</td></tr><tr><td>UID</td><td>'+esc(S.me.id)+'</td></tr></table></div>'+
  '<div class="card"><h3>Хабарландыру</h3><label style="cursor:pointer"><input type="checkbox" id="snd"'+(S.sound?' checked':'')+'> Жаңа хабарлама келгенде дыбыс шығару</label></div>'+
  '<div class="card"><h3>Доллар курсы (тапсырыс сомасын ₸-ге айналдыру)</h3><div class="fld"><div><label>1 USD = ₸</label><input id="rt" type="number" value="'+S.rate+'" style="width:140px"></div><button class="btn pri" data-act="saveRate">Сақтау</button></div></div>'+
  '<div class="card"><h3>Деректер</h3><button class="btn" data-act="refresh">Барлығын қайта жүктеу</button></div>';
- var a=S.myAv;$('#sav2').innerHTML='<div class="av big">'+(a?'<img src="'+esc(a)+'" alt="">':esc((S.me.email||'?')[0].toUpperCase()))+'</div>';
- $('#snd').onchange=function(){S.sound=this.checked;store('kg_snd',this.checked?'1':'0');};
+  $('#snd').onchange=function(){S.sound=this.checked;store('kg_snd',this.checked?'1':'0');};
 };
 A.saveRate=function(){var n=Number($('#rt').value);if(!(n>0)){toast('Дұрыс сан жазыңыз');return;}S.rate=n;store('kg_rate',String(n));toast('Сақталды');};
-A.saveAv=async function(){
- var f=$('#avf').files[0];if(!f){toast('Сурет таңдаңыз');return;}
- try{
-  var img=await new Promise(function(res,rej){var i=new Image(),u=URL.createObjectURL(f);i.onload=function(){res(i);};i.onerror=function(){rej(new Error('Сурет оқылмады'));};i.src=u;});
-  var c=document.createElement('canvas'),sz=256;c.width=c.height=sz;var s=Math.min(img.width,img.height);
-  c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,sz,sz);
-  var blob=await new Promise(function(res){c.toBlob(res,'image/jpeg',0.85);});
-  var path=S.me.id+'/avatar-'+Date.now()+'.jpg';
-  var up=await sb.storage.from('product-images').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
-  var url=sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
-  await rpc('set_my_avatar',{p_url:url});
-  S.myAv=url;paintMe();toast('Аватар сақталды');render();
- }catch(e){toast('Қате: '+(e.message||e));}
-};
-
 /* ---------- Кіру ---------- */
 async function enter(session){
  S.me=session.user;
@@ -790,7 +898,7 @@ async function enter(session){
  }
  $('#login').classList.add('hide');$('#app').classList.remove('hide');
  try{var pr=await sb.from('profiles').select('avatar_url').eq('id',S.me.id).maybeSingle();S.myAv=pr.data&&pr.data.avatar_url||null;}catch(e){}
- paintMe();paintNav();
+ paintMe();paintNav();ensureSupportAvatar();
  try{await loadUsers();}catch(e){}
  render();startLive();loginNotice();
 }
