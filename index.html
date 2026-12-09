@@ -990,7 +990,7 @@ V.settings=async function(q,v){
 A.saveRate=function(){var n=Number($('#rt').value);if(!(n>0)){toast('Дұрыс сан жазыңыз');return;}S.rate=n;store('kg_rate',String(n));toast('Сақталды');};
 
 /* ---------- Музыка: өз тізімің (файл жүктеу немесе сілтеме) ---------- */
-var KM={cfg:{tracks:[],cur:0,vol:.6},aud:null,playing:false,armed:false,ver:0};
+var KM={cfg:{tracks:[],cur:0,vol:.6},aud:null,playing:false,armed:false,ver:0,errs:[],busy:''};
 function musOff(){return store('kg_mus_off')==='1';}
 function musCur(){return KM.cfg.tracks[KM.cfg.cur]||null;}
 async function musLoad(){
@@ -1033,7 +1033,7 @@ function musInner(){
    +'<button class="btn" data-act="musNext" title="Келесі">⏭</button>'
    +'<label class="mus-vol">Дыбыс <input type="range" id="mvol" min="0" max="100" value="'+Math.round(KM.cfg.vol*100)+'"></label></div>';
  }else h+='<h2>Музыка әлі жоқ</h2><p class="sum" style="margin:0">Төмендегі «Файл қосу» батырмасымен өз музыкаңызды жүктеңіз.</p>';
- h+='</div><div class="tools"><button class="btn pri" data-act="musAddFile">＋ Файл қосу</button><button class="btn" data-act="musAddUrl">＋ Сілтеме қосу</button><span class="sum" style="margin:0">Тізімде: '+KM.cfg.tracks.length+'</span></div>';
+ h+='</div>'+(KM.busy?'<div class="msg">⏳ '+esc(KM.busy)+'</div>':'')+(KM.errs.length?'<div class="err"><b>Жүктелмеген файлдар:</b><br>'+KM.errs.map(esc).join('<br>')+'</div>':'')+'<div class="tools"><button class="btn pri" data-act="musAddFile">＋ Файл қосу</button><button class="btn" data-act="musAddUrl">＋ Сілтеме қосу</button><span class="sum" style="margin:0">Тізімде: '+KM.cfg.tracks.length+'</span></div>';
  if(KM.cfg.tracks.length){
   h+='<div class="tbl"><table><tr><th>№</th><th>Атауы</th><th>Әрекет</th></tr>';
   KM.cfg.tracks.forEach(function(k,i){
@@ -1045,7 +1045,7 @@ function musInner(){
   });
   h+='</table></div>';
  }
- return h+'<p class="sum" style="margin-top:10px">Музыка тек осы қолдау панелінде ойнайды (MP3, M4A, OGG, WAV · әр файл ≤ 15 МБ). Басты сайтта музыка жоқ.</p>';
+ return h+'<p class="sum" style="margin-top:10px">Музыка тек осы қолдау панелінде ойнайды (MP3, M4A, OGG, WAV · әр файл ≤ 50 МБ · файл саны шексіз). Басты сайтта музыка жоқ.</p>';
 }
 V.music=async function(q,v){v.innerHTML='<div id="mus-root">'+musInner()+'</div>';};
 A.musicToggle=function(){
@@ -1066,19 +1066,26 @@ function musAdd(name,url){
 $('#mfile').multiple=true;
 $('#mfile').addEventListener('change',async function(){
  var files=Array.prototype.slice.call(this.files||[]);if(!files.length)return;
- for(var k=0;k<files.length;k++){
+ var MAXMB=50,ok=0,total=files.length;KM.errs=[];
+ for(var k=0;k<total;k++){
   var f=files[k];
+  KM.busy='Жүктелуде '+(k+1)+' / '+total+': '+f.name;musUI();
   try{
-   if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|ogg|wav)$/i.test(f.name))throw new Error('Тек аудио файл (MP3, M4A, OGG, WAV)');
-   if(f.size>15*1024*1024)throw new Error('Файл 15 МБ-тан кіші болсын');
-   toast('Жүктелуде: '+f.name);
+   if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|webm)$/i.test(f.name))throw new Error('аудио файл емес');
+   if(f.size>MAXMB*1024*1024)throw new Error('файл '+MAXMB+' МБ-тан үлкен ('+(f.size/1048576).toFixed(1)+' МБ)');
    var ext=(f.name.split('.').pop()||'mp3').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp3';
-   var path=S.me.id+'/music-'+Date.now()+'-'+k+'.'+ext;
+   var path=S.me.id+'/music-'+Date.now()+'-'+uid8()+'.'+ext;
    var up=await sb.storage.from('product-images').upload(path,f,{contentType:f.type||'audio/mpeg'});if(up.error)throw up.error;
-   musAdd(f.name.replace(/\.[^.]+$/,''),sb.storage.from('product-images').getPublicUrl(path).data.publicUrl);
-   toast('Қосылды: '+f.name);
-  }catch(e){toast('Жүктелмеді: '+(e.message||e)+' · «Сілтеме қосу» арқылы көріңіз');}
+   KM.cfg.tracks.push({id:uid8(),name:f.name.replace(/\.[^.]+$/,''),url:sb.storage.from('product-images').getPublicUrl(path).data.publicUrl});
+   ok++;
+   if(KM.cfg.tracks.length===1)KM.cfg.cur=0;
+   await musSave();
+  }catch(e){KM.errs.push(f.name+' — '+((e&&(e.message||e.error||e.statusCode))||e));}
  }
+ KM.busy='';
+ if(ok&&!KM.playing&&!musOff()&&KM.cfg.tracks.length)musPlay(KM.cfg.cur);
+ musUI();
+ toast(ok?('Қосылды: '+ok+' / '+total+(KM.errs.length?' · қате: '+KM.errs.length:'')):'Ешқандай файл қосылмады — қатені төменнен қараңыз');
 });
 A.musAddUrl=async function(){
  var u=await ask({title:'Сілтеме қосу',text:'Аудио файлдың https:// сілтемесі (MP3/M4A).',input:'',ph:'https://…/music.mp3'});
