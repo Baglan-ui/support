@@ -136,6 +136,7 @@ button.chip{cursor:pointer}button.chip:hover{border-color:var(--pri)}
 .mus-now h2{margin:0 0 6px;font-size:22px}.mus-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.mus-ctl .btn{padding:9px 16px;font-size:15px}
 .mus-vol{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:12px}.mus-vol input{width:150px;accent-color:var(--pri)}
 tr.mcur td{background:rgba(249,115,22,.1)}
+.pth{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--bg);border:1px solid var(--bd);cursor:pointer;flex:none;display:block}.pth.no{display:grid;place-items:center;color:var(--mu);cursor:default}
 .hide{display:none!important}#shade{display:none}
 @media(max-width:860px){
  #side{position:fixed;top:0;bottom:0;left:0;transform:translateX(-105%)}#side.on{transform:none}
@@ -283,7 +284,7 @@ async function putPhoto(file){
 }
 function rpc(n,a){return sb.rpc(n,a).then(function(r){if(r.error)throw r.error;return r.data;});}
 async function loadUsers(force){if(S.loaded&&!force)return;S.users=await rpc('admin_list_users',{q:''})||[];S.umap={};S.users.forEach(function(u){S.umap[u.id]=u;});S.loaded=true;}
-async function loadProds(force){if(S.prods&&!force)return;var r=await sb.from('products').select('id,name_kk,price_kzt,old_price_kzt,discount_pct,discount_left,seller_name,seller_id,stock,category,created_at').order('id',{ascending:false}).limit(5000);if(r.error)throw r.error;S.prods=r.data||[];}
+async function loadProds(force){if(S.prods&&!force)return;var r=await sb.from('products').select('id,name_kk,imgs,price_kzt,old_price_kzt,discount_pct,discount_left,seller_name,seller_id,stock,category,created_at').order('id',{ascending:false}).limit(5000);if(r.error)throw r.error;S.prods=r.data||[];}
 async function loadArch(){
  if(S.archOk)return;
  try{var r=await sb.from('dm_archive').select('message_id,body,image_url').limit(10000);if(!r.error){(r.data||[]).forEach(function(x){S.arch[String(x.message_id)]=x;});}}catch(e){}
@@ -649,10 +650,27 @@ A.payNo=async function(id){
 
 /* ---------- Өнімдер ---------- */
 function prodRows(q,onlyDisc){return S.prods.filter(function(p){return (!onlyDisc||p.old_price_kzt)&&(!q||low(p.name_kk).indexOf(q)>=0||low(p.seller_name).indexOf(q)>=0||low(p.category).indexOf(q)>=0);});}
+function pimgs(p){
+ var a=p&&p.imgs,out=[];
+ if(typeof a==='string'){try{var j=JSON.parse(a);a=Array.isArray(j)?j:[a];}catch(e){a=a?[a]:[];}}
+ if(!Array.isArray(a))a=[];
+ a.forEach(function(x){if(typeof x==='string'&&/^(https:|data:image)/.test(x))out.push(x);});
+ return out;
+}
+function pthumb(p){
+ var im=pimgs(p);
+ return im.length?'<img class="pth" loading="lazy" src="'+esc(im[0])+'" alt="" data-act="pimg" data-id="'+p.id+'" title="'+im.length+' фото">':'<div class="pth no">'+ic('box',18)+'</div>';
+}
+A.pimg=function(id){
+ var p=(S.prods||[]).filter(function(x){return String(x.id)===String(id);})[0];if(!p)return;
+ var im=pimgs(p);
+ modalShow('<div class="mbox" style="max-width:560px"><h3>'+esc(p.name_kk||'Өнім')+'</h3><p>'+esc(p.seller_name||'')+' · '+kzt(p.price_kzt)+'</p><div style="display:grid;gap:10px">'+im.map(function(s){return '<img src="'+esc(s)+'" alt="" style="width:100%;border-radius:12px;border:1px solid var(--bd)">';}).join('')+'</div><div class="mact" style="margin-top:12px"><button class="btn" id="pic-x">Жабу</button></div></div>');
+ $('#pic-x').onclick=modalHide;
+};
 function prodTable(rows){
  var h='<div class="tbl"><table><tr><th style="width:30px"><input type="checkbox" id="pk-all"></th><th>Өнім</th><th>Сатушы</th><th>Санат</th><th>Қалдық</th><th>Баға</th><th></th></tr>';
  rows.slice(0,S.lim).forEach(function(p){
-  h+='<tr><td><input type="checkbox" data-pk="'+p.id+'"'+(S.pick[p.id]?' checked':'')+'></td><td><b>'+esc(p.name_kk||'—')+'</b></td><td>'+esc(p.seller_name||'')+'</td><td>'+esc(p.category||'')+'</td><td>'+(p.stock==null?'—':p.stock)+'</td><td>'+(p.old_price_kzt?'<s style="color:var(--mu)">'+kzt(p.old_price_kzt)+'</s> ':'')+'<b>'+kzt(p.price_kzt)+'</b>'+(p.old_price_kzt?' <span class="chip ok">-'+p.discount_pct+'%'+(p.discount_left!=null?' · '+p.discount_left+' дана':'')+'</span>':'')+'</td><td><button class="btn sm red" data-act="delProd" data-id="'+p.id+'">Өшіру</button></td></tr>';});
+  h+='<tr><td><input type="checkbox" data-pk="'+p.id+'"'+(S.pick[p.id]?' checked':'')+'></td><td><div class="who" style="min-width:200px">'+pthumb(p)+'<b>'+esc(p.name_kk||'—')+'</b></div></td><td>'+esc(p.seller_name||'')+'</td><td>'+esc(p.category||'')+'</td><td>'+(p.stock==null?'—':p.stock)+'</td><td>'+(p.old_price_kzt?'<s style="color:var(--mu)">'+kzt(p.old_price_kzt)+'</s> ':'')+'<b>'+kzt(p.price_kzt)+'</b>'+(p.old_price_kzt?' <span class="chip ok">-'+p.discount_pct+'%'+(p.discount_left!=null?' · '+p.discount_left+' дана':'')+'</span>':'')+'</td><td><button class="btn sm red" data-act="delProd" data-id="'+p.id+'">Өшіру</button></td></tr>';});
  return h+'</table></div>';
 }
 function bindPick(rows){
