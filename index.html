@@ -7,7 +7,30 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
 :root{--bg:#f3f5fa;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e4e8f0;--pri:#f97316;--pri2:#ea580c;--ok:#16a34a;--no:#dc2626;--bl:#2563eb;--side:#0b1220;--sidetx:#b6c2d6;--sh:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.06)}
-body.dark{--bg:#080e1a;--card:#101a2c;--tx:#e6ebf4;--mu:#8fa0ba;--bd:#1f2d46;--side:#050a14;--sh:0 1px 2px rgba(0,0,0,.5)}
+body.dark{--bg:#040b07;--card:#08130c;--tx:#e8f0ea;--mu:#8da396;--bd:#17382a;--side:#030806;--sidetx:#9db5a5;--pri:#3dff6a;--pri2:#2fe058;--ok:#3dff6a;--sh:0 1px 2px rgba(0,0,0,.6)}
+body.dark{background:radial-gradient(ellipse at 50% 25%,#0b1c11 0%,#040b07 58%,#020504 100%) fixed}
+body.dark #main,body.dark #top{background:transparent}body.dark #top{background:rgba(8,19,12,.85);border-bottom-color:#17382a}
+body.dark .btn.pri,body.dark .btn.grn{color:#03150a}
+body.dark .nb.act{background:linear-gradient(135deg,#3dff6a,#22c55e);color:#03150a;box-shadow:0 6px 16px rgba(61,255,106,.28)}
+body.dark .nb:hover{background:rgba(61,255,106,.08);color:#fff}
+body.dark .brand small,body.dark .sidef span{color:#6f8b7a}body.dark .grp{color:#4f7a60}
+body.dark .logo{border-color:#1f5a38;box-shadow:0 6px 18px rgba(61,255,106,.22)}
+body.dark .bar i{background:linear-gradient(90deg,#22c55e,#3dff6a)}
+body.dark .card,body.dark .stat,body.dark .tbl,body.dark .lst,body.dark .thr,body.dark .mbox{border-color:#17382a}
+body.dark .stat:hover,body.dark .ib:hover,body.dark .btn:hover{border-color:#3dff6a}
+body.dark tr.cl:hover td,body.dark .lst>div:hover{background:rgba(61,255,106,.07)}
+body.dark .lst>div.sel,body.dark tr.mcur td{background:rgba(61,255,106,.12)}
+body.dark .m.r{background:rgba(61,255,106,.13)}
+body.dark .bcard.sel{box-shadow:0 0 0 3px rgba(61,255,106,.25)}
+body.dark .av{background:linear-gradient(135deg,#14532d,#22c55e);color:#eafff0}
+body.dark .av.sup{background:#000;color:#fff}
+body.dark .chip.ok{background:rgba(61,255,106,.12);color:#3dff6a;border-color:rgba(61,255,106,.35)}
+body.dark .chip.no{background:rgba(220,38,38,.15);color:#fca5a5;border-color:rgba(220,38,38,.4)}
+body.dark .chip.bl{background:rgba(56,189,248,.13);color:#7dd3fc;border-color:rgba(56,189,248,.35)}
+body.dark .chip.wa{background:rgba(250,204,21,.12);color:#fde68a;border-color:rgba(250,204,21,.35)}
+body.dark #toast{background:#0a1f13;border:1px solid #1f5a38;color:#e8f0ea}
+body.dark #login{background:radial-gradient(circle at 20% 10%,#0e2316,#030806 60%)}
+body.dark ::selection{background:#3dff6a;color:#03150a}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
 button,input,select,textarea{font:inherit;color:inherit}svg{flex:none}
@@ -948,201 +971,130 @@ V.settings=async function(q,v){
 };
 A.saveRate=function(){var n=Number($('#rt').value);if(!(n>0)){toast('Дұрыс сан жазыңыз');return;}S.rate=n;store('kg_rate',String(n));toast('Сақталды');};
 
-/* ---------- Музыка (домбыра күйлері) ---------- */
-/* ===== Kazakh Global · Домбыра күйлері (ортақ музыка қозғалтқышы) ===== */
-function kgMusicCore(env){
- var KUI=[
-  {id:'shynayak',name:'Шынаяқ күйі',bpm:76,root:146.83,sc:[0,2,3,5,7,10],seed:3},
-  {id:'zhumyr',name:'Жұмыр қылыш күйі',bpm:120,root:164.81,sc:[0,3,5,7,10],seed:7},
-  {id:'aday',name:'Адай күйі',bpm:132,root:146.83,sc:[0,2,3,5,7,8,10],seed:12},
-  {id:'zhekpe',name:'Жекпе жек күйі',bpm:144,root:130.81,sc:[0,3,5,7,10],seed:19},
-  {id:'akzhauyn',name:'Ақ жауын күйі',bpm:68,root:196,sc:[0,2,4,7,9],seed:23},
-  {id:'akku',name:'Аққу күйі',bpm:60,root:164.81,sc:[0,2,3,7,8],seed:31},
-  {id:'zhemsu',name:'Жем су күйі',bpm:92,root:146.83,sc:[0,2,3,5,7,9,10],seed:41},
-  {id:'alash',name:'Алаш аманаты күйі',bpm:80,root:130.81,sc:[0,3,5,7,10],seed:53}
- ];
- var KM={KUI:KUI,cfg:{urls:{},cur:0,vol:.6},aud:null,ctx:null,chain:null,tm:null,playing:false,armed:false,ver:0,cache:{},last:''};
- function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
- function ks(c,f,d){
-  var sr=c.sampleRate,n=Math.floor(sr*d),N=Math.max(2,Math.round(sr/f)),buf=c.createBuffer(1,n,sr),o=buf.getChannelData(0),ring=new Float32Array(N),i,p=0,last=0,x;
-  for(i=0;i<N;i++){x=Math.random()*2-1;last=(x+last)*.5;ring[i]=last*1.6;}
-  for(i=0;i<n;i++){var a=ring[p],b=ring[(p+1)%N];o[i]=a;ring[p]=(a+b)*.5*.9962;p=(p+1)%N;}
-  var fade=Math.floor(sr*.05);for(i=0;i<fade;i++)o[n-1-i]*=i/fade;
-  return buf;
- }
- KM.isOff=function(){return env.get('kg_mus_off')==='1';};
- KM.setOff=function(x){env.set('kg_mus_off',x?'1':'0');};
- KM.url=function(){var u=KM.cfg.urls[KUI[KM.cfg.cur].id];return /^https:\/\//.test(u||'')?u:'';};
- KM.name=function(){return KUI[KM.cfg.cur].name;};
- KM.load=async function(){
-  var changed=false;
-  try{
-   var c=await env.read('kg_music');
-   if(c&&typeof c==='object'){
-    var sig=JSON.stringify({u:c.urls||{},c:c.cur||0});
-    if(sig!==KM.last){KM.last=sig;changed=true;KM.cfg.urls=c.urls&&typeof c.urls==='object'?c.urls:{};KM.cfg.cur=Math.min(Math.max(parseInt(c.cur,10)||0,0),KUI.length-1);}
-   }
-  }catch(e){}
-  var v=parseFloat(env.get('kg_mus_vol'));if(v>=0&&v<=1)KM.cfg.vol=v;
-  return changed;
- };
- KM.stop=function(){
-  KM.ver++;
-  if(KM.aud){try{KM.aud.onended=null;KM.aud.onerror=null;KM.aud.pause();}catch(e){}KM.aud=null;}
-  clearInterval(KM.tm);KM.tm=null;
-  if(KM.chain){try{KM.chain[0].disconnect();KM.chain[1].disconnect();}catch(e){}KM.chain=null;}
-  KM.playing=false;
- };
- KM.setVol=function(x){
-  KM.cfg.vol=x;env.set('kg_mus_vol',String(x));
-  if(KM.aud)KM.aud.volume=x;
-  if(KM.chain)KM.chain[0].gain.value=x;
- };
- KM.arm=function(){
-  if(KM.armed)return;KM.armed=true;
-  var f=function(){
-   document.removeEventListener('pointerdown',f,true);document.removeEventListener('keydown',f,true);KM.armed=false;
-   if(!KM.playing&&!KM.isOff())KM.play();
-  };
-  document.addEventListener('pointerdown',f,true);document.addEventListener('keydown',f,true);
- };
- KM.play=function(i){
-  if(typeof i==='number')KM.cfg.cur=((i%KUI.length)+KUI.length)%KUI.length;
-  KM.stop();
-  var ver=KM.ver,u=KM.url();
-  if(u){
-   var a=new Audio(u);a.volume=KM.cfg.vol;
-   a.onended=function(){if(ver===KM.ver)KM.next();};
-   a.onerror=function(){if(ver!==KM.ver)return;if(env.toast)env.toast('Аудио файл ашылмады — үлгі дыбыс қосылды');KM.stop();KM.ver++;KM.synth(KM.ver);};
-   KM.aud=a;KM.playing=true;
-   var p=a.play();
-   if(p&&p.catch)p.catch(function(e){
-    if(ver!==KM.ver)return;
-    if(e&&e.name==='NotAllowedError'){KM.playing=false;KM.arm();}
-    else{KM.stop();KM.ver++;KM.synth(KM.ver);}
-    env.ui();
-   });
-  }else KM.synth(ver);
-  env.ui();
- };
- KM.next=function(){KM.play(KM.cfg.cur+1);};
- KM.prev=function(){KM.play(KM.cfg.cur-1);};
- KM.synth=function(ver){
-  var AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC){KM.playing=false;env.ui();return;}
-  try{if(!KM.ctx)KM.ctx=new AC();}catch(e){KM.playing=false;env.ui();return;}
-  var c=KM.ctx,K=KUI[KM.cfg.cur],master=c.createGain(),lp=c.createBiquadFilter();
-  master.gain.value=KM.cfg.vol;lp.type='lowpass';lp.frequency.value=3400;master.connect(lp);lp.connect(c.destination);
-  KM.chain=[master,lp];KM.playing=true;
-  try{var r=c.resume&&c.resume();if(r&&r.then)r.then(function(){if(c.state!=='running'&&ver===KM.ver)KM.arm();}).catch(function(){if(ver===KM.ver)KM.arm();});}catch(e){}
-  var R=rng(K.seed*9973+1),t=c.currentTime+.2,t0=t,step=0,pos=2,spb=60/K.bpm/2,sc=K.sc,L=sc.length,fifth=Math.pow(2,5/12);
-  function fq(p){var o=Math.floor(p/L),s=sc[((p%L)+L)%L]+12*o;return K.root*2*Math.pow(2,s/12);}
-  function pluck(f,when,g,d){
-   var key=Math.round(f*10)+'_'+d,b=KM.cache[key];if(!b)b=KM.cache[key]=ks(c,f,d);
-   var s=c.createBufferSource(),gn=c.createGain();s.buffer=b;gn.gain.value=g;s.connect(gn);gn.connect(master);s.start(when);
-  }
-  KM.tm=setInterval(function(){
-   if(ver!==KM.ver)return;
-   var lim=c.currentTime+.7;
-   while(t<lim){
-    var m=step%8;
-    if(m===0||m===4)pluck(K.root,t,.5,2.2);
-    else if(m===2||m===6)pluck(K.root*fifth,t,.32,1.6);
-    if(R()>.12){
-     pos+=[-2,-1,-1,0,1,1,2,1][Math.floor(R()*8)];pos=Math.max(0,Math.min(2*L-1,pos));
-     var f=fq(pos);pluck(f,t,.42,1.4);
-     if(R()<.28){pluck(f,t+spb*.5,.3,1.1);pluck(f,t+spb*.75,.24,1.0);}
-    }
-    if(step%32===31)pos=0;
-    t+=spb;step++;
-   }
-   if(t-t0>90){KM.next();}
-  },100);
- };
- KM.refresh=async function(){
-  var ch=await KM.load();
-  if(ch&&!KM.isOff()&&KM.playing)KM.play();
-  else if(ch)env.ui();
- };
- return KM;
+/* ---------- Музыка: өз тізімің (файл жүктеу немесе сілтеме) ---------- */
+var KM={cfg:{tracks:[],cur:0,vol:.6},aud:null,playing:false,armed:false,ver:0};
+function musOff(){return store('kg_mus_off')==='1';}
+function musCur(){return KM.cfg.tracks[KM.cfg.cur]||null;}
+async function musLoad(){
+ try{var c=await getKey('kg_music');if(c&&Array.isArray(c.tracks)){KM.cfg.tracks=c.tracks.filter(function(t){return t&&/^https:\/\//.test(t.url||'');}).map(function(t){return {id:String(t.id||uid8()),name:String(t.name||'Музыка'),url:t.url};});KM.cfg.cur=Math.min(Math.max(parseInt(c.cur,10)||0,0),Math.max(KM.cfg.tracks.length-1,0));}}catch(e){}
+ var v=parseFloat(store('kg_mus_vol'));if(v>=0&&v<=1)KM.cfg.vol=v;
 }
-
-var KM=kgMusicCore({
- get:function(k){return store(k);},
- set:function(k,v){store(k,v);},
- read:function(k){return getKey(k);},
- toast:function(m){toast(m);},
- ui:function(){musUI();}
-});
-var KUI=KM.KUI;
+async function musSave(){try{await setKey('kg_music',{tracks:KM.cfg.tracks,cur:KM.cfg.cur});}catch(e){toast('Музыка тізімі серверге сақталмады: '+(e.message||e));}}
+function musStop(){
+ KM.ver++;
+ if(KM.aud){try{KM.aud.onended=null;KM.aud.onerror=null;KM.aud.pause();}catch(e){}KM.aud=null;}
+ KM.playing=false;
+}
+function musArm(){
+ if(KM.armed)return;KM.armed=true;
+ var f=function(){document.removeEventListener('pointerdown',f,true);document.removeEventListener('keydown',f,true);KM.armed=false;if(!KM.playing&&!musOff())musPlay();};
+ document.addEventListener('pointerdown',f,true);document.addEventListener('keydown',f,true);
+}
+function musPlay(i){
+ var n=KM.cfg.tracks.length;if(!n){musStop();musUI();return;}
+ if(typeof i==='number')KM.cfg.cur=((i%n)+n)%n;
+ musStop();var ver=KM.ver,t=musCur();if(!t){musUI();return;}
+ var a=new Audio(t.url);a.volume=KM.cfg.vol;
+ a.onended=function(){if(ver===KM.ver)musPlay(KM.cfg.cur+1);};
+ a.onerror=function(){if(ver!==KM.ver)return;musStop();toast('«'+t.name+'» ашылмады — сілтемені тексеріңіз');musUI();};
+ KM.aud=a;KM.playing=true;
+ var p=a.play();if(p&&p.catch)p.catch(function(e){if(ver!==KM.ver)return;KM.playing=false;if(e&&e.name==='NotAllowedError')musArm();musUI();});
+ musUI();
+}
 function musUI(){
  var b=$('#imus');
  if(b){b.innerHTML=ic(KM.playing?'music':'musicoff');b.classList.toggle('on',KM.playing);b.title=KM.playing?'Музыканы өшіру':'Музыканы қосу';}
  if(S.tab==='music'&&$('#mus-root'))$('#mus-root').innerHTML=musInner();
 }
 function musInner(){
- var cur=KUI[KM.cfg.cur],real=!!KM.url();
- var h='<div class="card mus-now"><div class="bnl">Қазір</div><h2>🎶 '+esc(cur.name)+'</h2>'
-  +'<span class="chip '+(KM.playing?'ok':'wa')+'">'+(KM.playing?'ойнап тұр':'тоқтатылған')+'</span>'
-  +'<span class="chip '+(real?'bl':'')+'">'+(real?'нақты жазба':'үлгі дыбыс (домбыра үлгісі)')+'</span>'
-  +'<div class="mus-ctl"><button class="btn" data-act="musPrev" title="Алдыңғы">⏮</button>'
-  +'<button class="btn pri" data-act="musicToggle">'+(KM.playing?'⏸ Тоқтату':'▶ Қосу')+'</button>'
-  +'<button class="btn" data-act="musNext" title="Келесі">⏭</button>'
-  +'<label class="mus-vol">Дыбыс <input type="range" id="mvol" min="0" max="100" value="'+Math.round(KM.cfg.vol*100)+'"></label></div>'
-  +'<p class="sum" style="margin:12px 0 0">Бұл батырма тек осы қолдау панелінде музыканы қосады/өшіреді. Басты платформада өз батырмасы бар (сол жақ төменде). Таңдалған күй мен аудио сілтемелері екі сайтқа ортақ.</p></div>';
- h+='<div class="tbl"><table><tr><th>№</th><th>Күй</th><th>Дыбыс</th><th>Әрекет</th></tr>';
- KUI.forEach(function(k,i){
-  var u=!!(KM.cfg.urls[k.id]&&/^https:\/\//.test(KM.cfg.urls[k.id]));
-  h+='<tr class="'+(i===KM.cfg.cur?'mcur':'')+'"><td>'+(i+1)+'</td><td><b>'+esc(k.name)+'</b></td>'
-   +'<td><span class="chip '+(u?'bl':'')+'">'+(u?'нақты жазба':'үлгі дыбыс')+'</span></td>'
-   +'<td><div class="acts"><button class="btn sm '+(i===KM.cfg.cur&&KM.playing?'':'pri')+'" data-act="musPlay" data-id="'+i+'">'+(i===KM.cfg.cur&&KM.playing?'Қайта':'▶ Ойнату')+'</button>'
-   +'<button class="btn sm" data-act="musUrl" data-id="'+i+'">Сілтеме</button>'
-   +'<button class="btn sm" data-act="musFile" data-id="'+i+'">Файл жүктеу</button>'
-   +(u?'<button class="btn sm red" data-act="musDel" data-id="'+i+'">Алу</button>':'')+'</div></td></tr>';
- });
- h+='</table></div><p class="sum" style="margin-top:10px">«Нақты жазба» үшін әр күйге доңбыра орындауындағы аудио файлды (MP3/M4A) жүктеңіз немесе https:// сілтемесін қойыңыз. Жазба қосылмаған күйде домбыра тембрімен синтезделген үлгі дыбыс ойнайды — ол күйдің өзі емес.</p>';
- return h;
+ var t=musCur(),h='<div class="card mus-now"><div class="bnl">Қазір</div>';
+ if(t){
+  h+='<h2>🎶 '+esc(t.name)+'</h2><span class="chip '+(KM.playing?'ok':'wa')+'">'+(KM.playing?'ойнап тұр':'тоқтатылған')+'</span>'
+   +'<div class="mus-ctl"><button class="btn" data-act="musPrev" title="Алдыңғы">⏮</button>'
+   +'<button class="btn pri" data-act="musicToggle">'+(KM.playing?'⏸ Тоқтату':'▶ Қосу')+'</button>'
+   +'<button class="btn" data-act="musNext" title="Келесі">⏭</button>'
+   +'<label class="mus-vol">Дыбыс <input type="range" id="mvol" min="0" max="100" value="'+Math.round(KM.cfg.vol*100)+'"></label></div>';
+ }else h+='<h2>Музыка әлі жоқ</h2><p class="sum" style="margin:0">Төмендегі «Файл қосу» батырмасымен өз музыкаңызды жүктеңіз.</p>';
+ h+='</div><div class="tools"><button class="btn pri" data-act="musAddFile">＋ Файл қосу</button><button class="btn" data-act="musAddUrl">＋ Сілтеме қосу</button><span class="sum" style="margin:0">Тізімде: '+KM.cfg.tracks.length+'</span></div>';
+ if(KM.cfg.tracks.length){
+  h+='<div class="tbl"><table><tr><th>№</th><th>Атауы</th><th>Әрекет</th></tr>';
+  KM.cfg.tracks.forEach(function(k,i){
+   h+='<tr class="'+(i===KM.cfg.cur?'mcur':'')+'"><td>'+(i+1)+'</td><td><b>'+esc(k.name)+'</b></td><td><div class="acts">'
+    +'<button class="btn sm pri" data-act="musPlay" data-id="'+i+'">'+(i===KM.cfg.cur&&KM.playing?'↻ Қайта':'▶ Ойнату')+'</button>'
+    +'<button class="btn sm" data-act="musRen" data-id="'+i+'">Атын өзгерту</button>'
+    +'<button class="btn sm" data-act="musUp" data-id="'+i+'" title="Жоғары">↑</button><button class="btn sm" data-act="musDown" data-id="'+i+'" title="Төмен">↓</button>'
+    +'<button class="btn sm red" data-act="musDel" data-id="'+i+'">Өшіру</button></div></td></tr>';
+  });
+  h+='</table></div>';
+ }
+ return h+'<p class="sum" style="margin-top:10px">Музыка тек осы қолдау панелінде ойнайды (MP3, M4A, OGG, WAV · әр файл ≤ 15 МБ). Басты сайтта музыка жоқ.</p>';
 }
-V.music=async function(q,v){
- v.innerHTML='<div id="mus-root">'+musInner()+'</div>';
-};
-KM.saveCfg=async function(){try{await setKey('kg_music',{urls:KM.cfg.urls,cur:KM.cfg.cur});KM.last=JSON.stringify({u:KM.cfg.urls,c:KM.cfg.cur});}catch(e){toast('Музыка баптауы серверге сақталмады: '+(e.message||e));}};
+V.music=async function(q,v){v.innerHTML='<div id="mus-root">'+musInner()+'</div>';};
 A.musicToggle=function(){
- if(KM.playing){KM.stop();KM.setOff(true);musUI();toast('Музыка өшірілді');}
- else{KM.setOff(false);KM.play();}
+ if(KM.playing){musStop();store('kg_mus_off','1');musUI();toast('Музыка өшірілді');}
+ else{if(!KM.cfg.tracks.length){toast('Алдымен музыка қосыңыз');A.go('music');return;}store('kg_mus_off','0');musPlay();}
 };
-A.musPlay=function(id){KM.setOff(false);KM.play(Number(id));KM.saveCfg();};
-A.musNext=function(){KM.setOff(false);KM.next();KM.saveCfg();};
-A.musPrev=function(){KM.setOff(false);KM.prev();KM.saveCfg();};
-function musSetUrl(i,u){
- var id=KUI[i].id;if(u)KM.cfg.urls[id]=u;else delete KM.cfg.urls[id];
- KM.saveCfg();if(i===KM.cfg.cur&&KM.playing)KM.play();musUI();toast(u?'Сақталды':'Нақты жазба алынды');
+A.musPlay=function(id){store('kg_mus_off','0');musPlay(Number(id));musSave();};
+A.musNext=function(){store('kg_mus_off','0');musPlay(KM.cfg.cur+1);musSave();};
+A.musPrev=function(){store('kg_mus_off','0');musPlay(KM.cfg.cur-1);musSave();};
+A.musAddFile=function(){var f=$('#mfile');f.value='';f.click();};
+function musAdd(name,url){
+ KM.cfg.tracks.push({id:uid8(),name:name,url:url});
+ if(KM.cfg.tracks.length===1){KM.cfg.cur=0;}
+ musSave();
+ if(!KM.playing&&KM.cfg.tracks.length===1&&!musOff())musPlay(0);
+ musUI();
 }
-A.musUrl=async function(id){
- var i=Number(id),u=await ask({title:KUI[i].name,text:'Аудио файлдың https:// сілтемесі (MP3/M4A). Бос қалдырсаңыз — үлгі дыбыс.',input:KM.cfg.urls[KUI[i].id]||'',ph:'https://…/kuy.mp3'});
- if(u===null)return;u=String(u).trim();
- if(u&&!/^https:\/\//.test(u)){toast('Сілтеме https:// деп басталуы керек');return;}
- musSetUrl(i,u);
-};
-A.musDel=function(id){musSetUrl(Number(id),'');};
-A.musFile=function(id){S.musI=Number(id);var f=$('#mfile');f.value='';f.click();};
+$('#mfile').multiple=true;
 $('#mfile').addEventListener('change',async function(){
- var f=this.files&&this.files[0],i=S.musI;if(!f||i==null)return;
- try{
-  if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|ogg|wav)$/i.test(f.name))throw new Error('Тек аудио файл (MP3, M4A, OGG, WAV)');
-  if(f.size>15*1024*1024)throw new Error('Файл 15 МБ-тан кіші болсын');
-  toast('Жүктелуде…');
-  var ext=(f.name.split('.').pop()||'mp3').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp3';
-  var path=S.me.id+'/kuy-'+KUI[i].id+'-'+Date.now()+'.'+ext;
-  var up=await sb.storage.from('product-images').upload(path,f,{contentType:f.type||'audio/mpeg'});if(up.error)throw up.error;
-  musSetUrl(i,sb.storage.from('product-images').getPublicUrl(path).data.publicUrl);
- }catch(e){toast('Жүктелмеді: '+(e.message||e)+' · «Сілтеме» арқылы қосыңыз');}
+ var files=Array.prototype.slice.call(this.files||[]);if(!files.length)return;
+ for(var k=0;k<files.length;k++){
+  var f=files[k];
+  try{
+   if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|ogg|wav)$/i.test(f.name))throw new Error('Тек аудио файл (MP3, M4A, OGG, WAV)');
+   if(f.size>15*1024*1024)throw new Error('Файл 15 МБ-тан кіші болсын');
+   toast('Жүктелуде: '+f.name);
+   var ext=(f.name.split('.').pop()||'mp3').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp3';
+   var path=S.me.id+'/music-'+Date.now()+'-'+k+'.'+ext;
+   var up=await sb.storage.from('product-images').upload(path,f,{contentType:f.type||'audio/mpeg'});if(up.error)throw up.error;
+   musAdd(f.name.replace(/\.[^.]+$/,''),sb.storage.from('product-images').getPublicUrl(path).data.publicUrl);
+   toast('Қосылды: '+f.name);
+  }catch(e){toast('Жүктелмеді: '+(e.message||e)+' · «Сілтеме қосу» арқылы көріңіз');}
+ }
 });
-document.addEventListener('input',function(e){if(e.target&&e.target.id==='mvol')KM.setVol(Number(e.target.value)/100);});
-KM.boot=async function(){
- await KM.load();musUI();
- if(!KM.isOff())KM.play();
+A.musAddUrl=async function(){
+ var u=await ask({title:'Сілтеме қосу',text:'Аудио файлдың https:// сілтемесі (MP3/M4A).',input:'',ph:'https://…/music.mp3'});
+ if(u===null)return;u=String(u).trim();
+ if(!/^https:\/\//.test(u)){toast('Сілтеме https:// деп басталуы керек');return;}
+ var nm=await ask({title:'Атауы',text:'Музыканың атын жазыңыз.',input:'',ph:'Мысалы: менің музыкам'});
+ if(nm===null)return;musAdd(String(nm).trim()||'Музыка',u);
 };
+A.musRen=async function(id){
+ var i=Number(id),t=KM.cfg.tracks[i];if(!t)return;
+ var nm=await ask({title:'Атын өзгерту',text:'',input:t.name,ph:'Атауы'});
+ if(nm===null||!String(nm).trim())return;t.name=String(nm).trim();musSave();musUI();
+};
+function musMove(i,d){
+ var j=i+d,L=KM.cfg.tracks;if(!L[i]||!L[j])return;
+ var cur=musCur();var x=L[i];L[i]=L[j];L[j]=x;KM.cfg.cur=Math.max(L.indexOf(cur),0);musSave();musUI();
+}
+A.musUp=function(id){musMove(Number(id),-1);};
+A.musDown=function(id){musMove(Number(id),1);};
+A.musDel=async function(id){
+ var i=Number(id),t=KM.cfg.tracks[i];if(!t)return;
+ var ok=await ask({title:'Өшіру',text:'«'+t.name+'» тізімнен өшірілсін бе?'});if(!ok)return;
+ var wasCur=i===KM.cfg.cur,was=KM.playing;
+ KM.cfg.tracks.splice(i,1);
+ if(i<KM.cfg.cur)KM.cfg.cur--;
+ if(KM.cfg.cur>=KM.cfg.tracks.length)KM.cfg.cur=Math.max(KM.cfg.tracks.length-1,0);
+ musSave();
+ if(wasCur){musStop();if(was&&KM.cfg.tracks.length)musPlay(KM.cfg.cur);}
+ musUI();
+};
+document.addEventListener('input',function(e){
+ if(e.target&&e.target.id==='mvol'){var x=Number(e.target.value)/100;KM.cfg.vol=x;store('kg_mus_vol',String(x));if(KM.aud)KM.aud.volume=x;}
+});
+KM.boot=async function(){await musLoad();musUI();if(KM.cfg.tracks.length&&!musOff())musPlay();};
 
 /* ---------- Төлем деректері (Kaspi / Halyk / Freedom) — басты сайттағы Тарифтер бетімен ортақ ---------- */
 V.paydata=async function(q,v){
